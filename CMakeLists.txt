@@ -11,7 +11,7 @@ if(OA_ZIG_EXECUTABLE)
     set(CMAKE_C_COMPILER_ARG1 "cc -target x86_64-windows-gnu" CACHE STRING "" FORCE)
 endif()
 
-project(OpticalAudio VERSION 0.2.0 LANGUAGES C)
+project(OpticalAudio VERSION 0.2.1 LANGUAGES C)
 set(CMAKE_C_STANDARD 11)
 set(CMAKE_C_STANDARD_REQUIRED ON)
 set(CMAKE_C_EXTENSIONS OFF)
@@ -92,6 +92,15 @@ endif()
 
 include(CTest)
 if(BUILD_TESTING)
+    if(WIN32)
+        # The external launcher check substitutes this device-free probe for
+        # OpticalAudio.exe and exercises the unchanged native CSV file helper.
+        add_executable(launcher_probe tests/launcher_probe.c
+            vendor/optical/src/paths.c)
+        target_include_directories(launcher_probe PRIVATE vendor/optical/src)
+        target_link_options(launcher_probe PRIVATE -municode)
+    endif()
+
     add_executable(frame_map_test tests/frame_map_test.c)
     target_link_libraries(frame_map_test PRIVATE frame_map AudioAnchor::audio_anchor)
 

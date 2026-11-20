@@ -16,6 +16,12 @@ Audio changes are applied at audio-block boundaries. Muting silences the output 
 
 ## Run
 
+The v0.2.1 launcher correction is prepared for external Windows verification.
+It gives each default run a separate timing file and preserves an explicit
+`--csv` choice. The older bundle below uses a fixed timing filename; if that
+file is locked or unwritable, choose a fresh file with `--csv` until the
+updated bundle is published.
+
 Download **[OpticalAudio_Unified_UI_Windows_x64.zip](dist/OpticalAudio_Unified_UI_Windows_x64.zip)**, extract it, then open **`run.cmd`**. The package contains `OpticalAudio.exe`, the complete pinned source, actual Windows UI screenshots and a generated build record. No compiler or separate audio DLL is needed to run it. [SHA-256](dist/OpticalAudio_Unified_UI_SHA256.txt) · [Verification record](docs/CI_VERIFICATION.txt)
 
 After saving the ZIP in Downloads, this one command extracts and starts it from Windows Command Prompt:
@@ -34,7 +40,11 @@ Actual Windows capture of the Sound page. The diagnostic canvas is explicitly la
 
 ![Merged Sound controls and persistent optical canvas](docs/ui-preview/sound.png)
 
-The existing six views, loop controls, Pause, Step, restart, GPU verification and timing output remain available. The default is the original MF08 view at 1080 × 1080. Optical timing rows are written to `%USERPROFILE%\OpticalAudio_Timings.csv`; closing the application prints the original performance summary and additional audio counters.
+The existing six views, loop controls, Pause, Step, restart, GPU verification and timing output remain available. The default is the original MF08 view at 1080 × 1080. The corrected launcher writes timing rows to a newly reserved directory under `%LOCALAPPDATA%\OpticalAudio\Timings`, falling back to `%TEMP%\OpticalAudio\Timings` if needed. It prints the chosen `TIMING_CSV` path and preserves an explicit `--csv` argument. Closing the application prints the original performance summary and additional audio counters.
+
+### Timing-file startup failure
+
+If startup reports `Cannot open or lock timing CSV` and `FAILED=timing log initialization`, the original writer could not open its requested file. A sharing lock, read-only file or insufficient access can cause this message. Startup closes the window before starting render/GPU workers. The corrected launcher reserves a new writable file for every default run, leaving existing logs intact. An explicit `--csv` remains your exact choice and is not silently redirected.
 
 ```cmd
 run.cmd --view qft
@@ -95,5 +105,6 @@ External CI builds the full Windows executable and runs device-independent tests
 - The actual Windows executable launched with `--audio-off --help`, without opening hardware.
 - Every pinned original checked again inside the final downloadable ZIP.
 - Actual merged Windows controls exercised without engine devices; all three pages captured for layout review.
+- The actual CMD launcher exercised against the unchanged native Windows CSV-opening helper, including a locked legacy file, unique run paths, explicit overrides, fallback and exit-code preservation.
 
 Full optical startup, audible playback, combined FPS and physical audio/video latency require a native Windows run on the specified hardware. Hosted CI does not provide that hardware validation. See [the integration contract](docs/INTEGRATION.txt) and [project state](GPT.txt).

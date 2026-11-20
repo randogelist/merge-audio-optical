@@ -18,6 +18,18 @@ PINNED_UPSTREAM_IDENTITY
   Audio cfefe233bc41c207857f121ff17e72239c54434d
   Optical 59edfd424297730f912c64d6e4f8a63e40c9b35f
 
+TIMING_FILE_STARTUP_REPAIR_v0_2_1
+  Source: run.cmd
+  Test: scripts/check_launcher.ps1; tests/launcher_probe.c + original paths.c.
+  Each default run reserves a separate writable timing file; explicit --csv
+  remains unchanged. Original engine source and writer semantics are preserved.
+  Status: prepared; external Windows regression pending.
+
+USER_NATIVE_PLACEMENT_EVIDENCE
+  User-provided log: PLACEMENT=PASS; mask0xffff0000; 32MiB L3; eight physical
+  pairs; GUI affinity confirmed at LP31. Startup then failed at CSV open/lock.
+  No rendered frame or queued PCM block was established by that log.
+
 GRAY_REDUCTION_PCM_EQUIVALENCE
   Test: tests/frame_map_test.c
   Exact samples and persistent renderer history compared against the original

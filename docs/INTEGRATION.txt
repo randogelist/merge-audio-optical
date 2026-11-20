@@ -1,4 +1,4 @@
-OPTICAL_AUDIO_INTEGRATION v0.2.0
+OPTICAL_AUDIO_INTEGRATION v0.2.1
 
 LOCAL TARGET
 Combine Audio_Engine and CCD-CACHE-RAM-PCIE-GPU and merge their interfaces
@@ -85,6 +85,14 @@ accepted rasters, with buffering; it does not claim sample-accurate physical
 audio/video synchronization, lossless sonification or guaranteed 400 FPS.
 
 SHUTDOWN AND FAILURE
+The launcher reserves a separate writable timing directory for every default
+invocation under LOCALAPPDATA/OpticalAudio/Timings, with TEMP fallback. A
+successful mkdir reserves the directory; a closed empty-file write checks
+the new timings.csv before engine startup. Explicit --csv remains unchanged.
+The original CSV writer's sharing policy and failure handling are preserved.
+Help and UI diagnostics pass through without allocating a timing file; the
+default --csv is appended so --scout retains its original first position.
+
 The original entrypoint first stops/joins optical producers and closes its
 presenter. Then the wrapper signals and joins the audio worker, resets the
 device and releases returned headers. Device storage is static, so a failed

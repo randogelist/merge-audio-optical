@@ -1,9 +1,9 @@
 REPOSITORY = randogelist/merge-audio-optical
 BRANCH = main
 PROJECT_GOAL = UNRESOLVED
-LOCAL_TARGET = Merge the optical and audio interfaces in the combined application, preserving both engines' underlying logic.
+LOCAL_TARGET = Repair the merged application's timing-file startup failure without changing either engine's logic; preserve the unified interface and deliver an updated one-ZIP runner.
 SCOPE = Computational integration requested on 2026-11-20.
-STATE = Unified interface v0.2.0 externally compiled and tested; actual Windows controls and three captured layouts verified; one-ZIP runner published. Full target-machine GPU/audio execution remains unverified.
+STATE = Unified interface v0.2.0 is the verified software baseline. Launcher correction v0.2.1 prepared; external Windows regression pending. User's native CPU placement passed, then startup stopped at the fixed timing CSV open/lock.
 
 PINNED_AUDIO = cfefe233bc41c207857f121ff17e72239c54434d
 PINNED_OPTICAL = 59edfd424297730f912c64d6e4f8a63e40c9b35f
@@ -12,6 +12,8 @@ ENGINE_SOURCE_POLICY = Preserve vendored sources byte-for-byte; change only the 
 Implemented: verified observer raster -> grayscale area map -> accepted-presentation gate -> bounded audio queue -> original Audio-Anchor API -> Windows stereo PCM playback. Existing optical views, UI, state evolution, adaptive controller, GPU readback verification and CPU placement are preserved.
 New interface: one window with Optical, Operators and Sound pages; 33 original DSP controls and 9 original-kernel operator slots; validated settings applied at block boundaries; mute preserves synthesis history. Default routes reproduce the original native API; custom grayscale routes use original binary bitplane kernels and monitor normalization.
 Current sound profile is stateful sonification. The separate reversible binary codec is not the live output path.
+LAUNCHER_CORRECTION = Reserve a new writable timing directory per default run under LOCALAPPDATA, with TEMP fallback; preserve explicit --csv and diagnostic arguments, original argument order and process exit status. Existing logs are not deleted or reused.
+USER_REPORTED_NATIVE = PLACEMENT=PASS GROUP=0 PROCESS_MASK=0xffff0000 L3_BYTES=33554432 PHYSICAL_PAIRS=8; GUI affinity confirmed at LP31. Timing CSV open/lock then failed with Permission denied. Zero presented snapshots and queued PCM blocks; GPU rendering and audible playback not established by this log.
 
 VALIDATED_SOURCE_COMMIT = c3b11f59ad2ae562ba06590587bdcaecfd6984b3
 EXTERNAL_CI = https://github.com/randogelist/merge-audio-optical/actions/runs/44662060524
@@ -23,7 +25,7 @@ PACKAGE_SHA256 = f18287240d114291e5e8bd7ed0475c279af04f684b4203ad33ebade93bbc1bf
 PACKAGE_ORIGIN = Unchanged Windows CI artifact for the validated source commit. The subsequent publication commit changes only documentation and distribution files; no implementation or tests change.
 PACKAGING_CORRECTION = The workflow restores exact locked bytes after git archive line-ending conversion and checks all originals inside the ZIP before upload.
 VALIDATION = No local compiler, engine, runtime test, Lean, Lake or kernel execution. Full native Windows hardware/audio run remains unverified.
-OPEN = Native target-machine full startup and audible playback; combined FPS and physical audio/video latency.
-NEXT_SCOPED_ENDPOINT = Collect a native run on the required CPU/GPU/audio hardware and review combined timing and sound. This is a suggested follow-up, not a replacement project goal.
+OPEN = External launcher regression and updated package; native full startup after CSV correction, audible playback, combined FPS and physical audio/video latency.
+NEXT_SCOPED_ENDPOINT = Verify and publish the launcher correction, then collect the user's native run beyond CSV initialization. This is a scoped continuation, not a replacement project goal.
 
 COMMAND_STATE = No parse collection active. No prior project goal is replaced by this local implementation target.

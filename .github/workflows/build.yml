@@ -81,6 +81,21 @@ jobs:
               [int]$tests.testsuite.errors -ne 0 -or [int]$tests.testsuite.skipped -ne 0) {
             throw 'Expected all eight Windows CTest gates to pass without skipped tests'
           }
+      - name: Verify launcher timing-path recovery
+        id: launcher
+        timeout-minutes: 3
+        run: |
+          $ErrorActionPreference = 'Stop'
+          & ./scripts/check_launcher.ps1 -LauncherPath ./run.cmd -ProbePath ./build/launcher_probe.exe -ReportPath ./build/LAUNCHER_CHECK.txt
+          if (-not $?) { throw 'Launcher regression failed' }
+          $launcherPass = @(Get-Content -LiteralPath build/LAUNCHER_CHECK.txt | Where-Object { $_ -match '^LAUNCHER_CHECK=PASS(?:\s|$)' })
+          if ($launcherPass.Count -ne 1) { throw 'Launcher regression did not report a unique PASS' }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: launcher-test-log
+          path: build/LAUNCHER_CHECK.txt
+          if-no-files-found: ignore
       - name: Smoke-test the actual Windows entrypoint without devices
         run: |
           $PSNativeCommandUseErrorActionPreference = $true
@@ -145,8 +160,8 @@ jobs:
       - name: Package executable and complete pinned source
         run: |
           $PSNativeCommandUseErrorActionPreference = $true
-          $stage = "$env:RUNNER_TEMP/OpticalAudio_Unified_UI_Windows_x64"
-          $sourceArchive = "$env:RUNNER_TEMP/source-unified-ui.zip"
+          $stage = "$env:RUNNER_TEMP/OpticalAudio_Unified_UI_v0_2_1_Windows_x64"
+          $sourceArchive = "$env:RUNNER_TEMP/source-unified-ui-v0_2_1.zip"
           git archive --format=zip "--output=$sourceArchive" HEAD
           Expand-Archive -LiteralPath $sourceArchive -DestinationPath $stage
           # Distribution archives are outputs, not source dependencies. Do not
@@ -160,14 +175,16 @@ jobs:
             Copy-Item -LiteralPath (Join-Path 'ui-preview' $capture) -Destination (Join-Path $previewStage $capture)
           }
           Copy-Item -LiteralPath "$env:RUNNER_TEMP/OpticalAudio-Windows-CTest.xml" -Destination "$stage/docs/BUILD_CTEST.xml"
+          Copy-Item -LiteralPath build/LAUNCHER_CHECK.txt -Destination "$stage/docs/LAUNCHER_CHECK.txt"
           $uiPass = @(Get-Content -LiteralPath ui-preview/UI_CHECK.txt | Where-Object { $_ -match '^UI_CHECK=PASS(?:\s|$)' })
           $helpPass = @(Get-Content -LiteralPath build/ENTRYPOINT_SMOKE.txt | Where-Object { $_ -match '^OPTICAL_AUDIO_SUMMARY STATE=OFF(?:\s|$)' })
-          if ($uiPass.Count -ne 1 -or $helpPass.Count -ne 1) {
-            throw 'Missing unique passing entrypoint or merged-interface evidence'
+          $launcherPass = @(Get-Content -LiteralPath build/LAUNCHER_CHECK.txt | Where-Object { $_ -match '^LAUNCHER_CHECK=PASS(?:\s|$)' })
+          if ($uiPass.Count -ne 1 -or $helpPass.Count -ne 1 -or $launcherPass.Count -ne 1) {
+            throw 'Missing unique passing launcher, entrypoint or merged-interface evidence'
           }
           $runUrl = "$env:GITHUB_SERVER_URL/$env:GITHUB_REPOSITORY/actions/runs/$env:GITHUB_RUN_ID"
           @(
-            'OPTICAL AUDIO UNIFIED UI - EXTERNAL BUILD EVIDENCE'
+            'OPTICAL AUDIO UNIFIED UI v0.2.1 - EXTERNAL BUILD EVIDENCE'
             "COMMIT=$env:GITHUB_SHA"
             "RUN_URL=$runUrl"
             'PLATFORM=windows-2022; COMPILER=Zig 0.14.1 x86_64-windows-gnu'
@@ -175,12 +192,13 @@ jobs:
             'ENTRYPOINT_SMOKE=PASS'
             ($helpPass -join "`n")
             ($uiPass -join "`n")
+            ($launcherPass -join "`n")
             'UI_SCREENSHOTS=PASS; three distinct PNGs in docs/ui-preview; automated size/color-content checks passed'
             'UPSTREAM_SOURCE=120 files checked against upstream-lock.json; packaged bytes are a required archive gate'
             'LIMITS=Full optical startup on the required CPU/GPU topology and audible playback on a Windows audio device are unverified by hosted CI.'
           ) | Set-Content -LiteralPath "$stage/docs/BUILD_EVIDENCE.txt" -Encoding utf8
           New-Item -ItemType Directory -Path dist -Force | Out-Null
-          Compress-Archive -Path "$stage/*" -DestinationPath dist/OpticalAudio_Unified_UI_Windows_x64.zip -Force
+          Compress-Archive -Path "$stage/*" -DestinationPath dist/OpticalAudio_Unified_UI_v0_2_1_Windows_x64.zip -Force
           $archiveCheck = @'
           import hashlib, json, sys, zipfile
           with zipfile.ZipFile(sys.argv[1]) as package:
@@ -194,18 +212,18 @@ jobs:
                       raise SystemExit("PACKAGED_UPSTREAM_INTEGRITY=FAIL " + entry["path"])
           print("PACKAGED_UPSTREAM_INTEGRITY=PASS FILES=" + str(len(manifest["files"])))
           '@
-          $archiveCheck | python - dist/OpticalAudio_Unified_UI_Windows_x64.zip
-          Get-FileHash dist/OpticalAudio_Unified_UI_Windows_x64.zip -Algorithm SHA256 |
-            Format-List | Out-File dist/OpticalAudio_Unified_UI_SHA256.txt -Encoding utf8
-          'Hosted CI checks compilation, packaged source integrity, default PCM preservation, live audio controls and routes, presentation gating, mathematical oracles, the device-free entrypoint and actual merged-interface interaction/layout/screenshots. Full optical startup requires the original CPU topology and a D3D12 device; audible playback requires a Windows audio device.' |
-            Out-File dist/OpticalAudio_Unified_UI_VALIDATION.txt -Encoding utf8
+          $archiveCheck | python - dist/OpticalAudio_Unified_UI_v0_2_1_Windows_x64.zip
+          Get-FileHash dist/OpticalAudio_Unified_UI_v0_2_1_Windows_x64.zip -Algorithm SHA256 |
+            Format-List | Out-File dist/OpticalAudio_Unified_UI_v0_2_1_SHA256.txt -Encoding utf8
+          'Hosted CI checks compilation, packaged source integrity, default PCM preservation, live audio controls and routes, presentation gating, mathematical oracles, unique writable launcher timing paths and argument forwarding, the device-free entrypoint and actual merged-interface interaction/layout/screenshots. Full optical startup requires the original CPU topology and a D3D12 device; audible playback requires a Windows audio device.' |
+            Out-File dist/OpticalAudio_Unified_UI_v0_2_1_VALIDATION.txt -Encoding utf8
       - uses: actions/upload-artifact@v4
         with:
-          name: OpticalAudio-Unified-UI-Windows-x64
+          name: OpticalAudio-Unified-UI-v0.2.1-Windows-x64
           path: |
-            dist/OpticalAudio_Unified_UI_Windows_x64.zip
-            dist/OpticalAudio_Unified_UI_SHA256.txt
-            dist/OpticalAudio_Unified_UI_VALIDATION.txt
+            dist/OpticalAudio_Unified_UI_v0_2_1_Windows_x64.zip
+            dist/OpticalAudio_Unified_UI_v0_2_1_SHA256.txt
+            dist/OpticalAudio_Unified_UI_v0_2_1_VALIDATION.txt
           if-no-files-found: error
       - uses: actions/upload-artifact@v4
         if: always()
