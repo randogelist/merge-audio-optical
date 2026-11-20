@@ -1,0 +1,65 @@
+# Optical Audio
+
+The six-view optical runner and Audio-Anchor in one Windows application. The selected optical raster drives the existing audio synthesizer. Both engines are included at fixed revisions; their source files are unchanged.
+
+## Run
+
+Download **OpticalAudio-Windows-x64** from a successful [Build and verify optical audio workflow](https://github.com/randogelist/merge-audio-optical/actions/workflows/build.yml). Extract its `OpticalAudio_Windows_x64.zip`, then open **`run.cmd`**. The package contains `OpticalAudio.exe` and the complete pinned source.
+
+The existing six views, loop controls, Pause, Step, restart, GPU verification and timing output remain available. The default is the original MF08 view at 1080 × 1080. Optical timing rows are written to `%USERPROFILE%\OpticalAudio_Timings.csv`; closing the application prints the original performance summary and additional audio counters.
+
+```cmd
+run.cmd --view qft
+run.cmd --view ph07 --side 1080 --frames 1600
+run.cmd --audio-off
+```
+
+`--audio-off` runs the original optical path with audio publication disabled. Direct invocation is also available: `OpticalAudio.exe --help`.
+
+### Hardware
+
+This package retains the optical engine's existing Windows x64 hardware requirements: its expected eight SMT pairs on the 32 MiB L3 CCD at logical processors 16–31, process affinity `FFFF0000`, and a discrete Direct3D 12 adapter. Audible output also requires a working default Windows stereo output device. There is no relaxed-placement fallback. The audio worker uses the existing process affinity mask and does not repin any optical thread.
+
+## Connection between the engines
+
+1. The original optical engine evolves its state and generates the selected observer raster.
+2. The original presenter uploads and byte-verifies that raster on the GPU.
+3. The adapter maps its native BGRA bytes to an owned 8 × 8 grayscale plane. The conversion is exactly the same as giving Audio-Anchor the full-size grayscale plane and allowing its existing area reducer to reduce it.
+4. Only the first accepted presentation of that uploaded raster publishes the grayscale plane to audio. Failed uploads, presentation retries and palette-only redraws do not publish extra frames.
+5. A separate worker uses the unchanged `aa_renderer_render_gray8` API and sends its PCM to Windows WinMM.
+
+The audio profile produces **120 stereo PCM16 frames per call at 48 kHz**: 400 image slots per audio second. The device clock drives playback. If an image is held or new images arrive more slowly, the last grayscale plane is reused and the existing sound naturally decays.
+
+Audio represents the **selected observer raster before the GPU color palette**. The six view selectors affect its input. Hue, saturation, exposure, contrast and palette-only edits do not. This integration uses Audio-Anchor's current stateful sonification profile; the original reversible binary-image benchmark is separately retained under `vendor/audio/src`.
+
+### Timing and counters
+
+The adapter owns a bounded queue of 16 small images. A full queue drops a new audio input and increments `DROPPED_INPUTS`; it never waits for audio-device progress on an optical thread. Four audio buffers hold 20 ms of PCM. Queueing and the Windows device add latency, so accepted GPU presentation and speaker output are not claimed to be simultaneous.
+
+The exit summary reports presented snapshots, fresh and held audio blocks, dropped inputs, inputs left at close, PCM seconds queued, maximum input age and all-buffers-returned events. Held blocks are expected while paused; they are not automatically playback errors. PCM queued is not a measurement of sound reaching a speaker.
+
+The optical publication target remains 400 FPS. Integration adds conversion and audio work, so achieved FPS and adaptive-quality choices must be measured on the target machine.
+
+## Source preservation
+
+| Engine | Pinned commit | Location |
+| --- | --- | --- |
+| [Audio_Engine](https://github.com/randogelist/Audio_Engine) | `cfefe233bc41c207857f121ff17e72239c54434d` | `vendor/audio` |
+| [CCD-CACHE-RAM-PCIE-GPU](https://github.com/randogelist/CCD-CACHE-RAM-PCIE-GPU) | `59edfd424297730f912c64d6e4f8a63e40c9b35f` | `vendor/optical` |
+
+`upstream-lock.json` records the original Git blob hash of each vendored file. `scripts/verify_upstream.py` rejects missing, modified or unlisted files. Distribution archives, wheels and binary artwork are excluded. The integration adds files under `src/`; it does not patch either engine or write to either upstream repository.
+
+`src/optical_host.c` includes the original optical `main.c` with scoped redirects for the presenter boundary and entrypoint. All numerical kernels, worker placement, adaptive rules, UI code, GPU presenter code and Audio-Anchor synthesis sources remain original.
+
+## Build and validation
+
+For a native Windows source build, put **Zig 0.14.1, CMake, Ninja and Python 3** on PATH, then run `build.cmd`. The audio library is statically linked; no separate audio DLL is required.
+
+External CI builds the full Windows executable and runs device-independent tests on Linux and Windows:
+
+- Full-resolution grayscale versus adapter-reduced input: exact PCM and history comparison through the unchanged audio library.
+- Presentation gating, retries, replacement, ownership, resets and pass-through behavior using a mock presenter.
+- The upstream audio differential reference and optical Berry, Halley and observer oracles.
+- Every vendored file checked against its pinned original hash.
+
+Full optical startup, audible playback, combined FPS and physical audio/video latency require a native Windows run on the specified hardware. Hosted CI does not provide that hardware validation. See [the integration contract](docs/INTEGRATION.txt) and [project state](GPT.txt).
