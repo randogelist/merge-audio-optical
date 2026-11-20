@@ -8,7 +8,9 @@ UNIFIED_OPTICAL_AUDIO_INTERFACE_v0_2_0
   One optical canvas; Optical, Operators and Sound control pages.
   33 original sound controls; 9 operator slots; 10 original operators.
   Test: tests/audio_controls_test.c and external Windows --ui-check.
-  Status: implementation prepared; current-version external results pending.
+  Status: external Windows build and UI check passed at c3b11f59ad2ae562ba06590587bdcaecfd6984b3.
+  Evidence: run 44662060524; docs/BUILD_EVIDENCE.txt; docs/ui-preview/*.png.
+  Captured layouts visually reviewed; full hardware/audio run remains open.
 
 PINNED_UPSTREAM_IDENTITY
   Manifest: upstream-lock.json
@@ -27,15 +29,16 @@ ACCEPTED_PRESENTATION_GATE
 
 EXTERNAL_BUILD_AND_ORACLES
   Workflow: .github/workflows/build.yml
-  Status: Windows executable built; 7/7 checks passed on each Linux/Windows job
-  in run 44659865506 for source commit a13b87c6bad321a9c64dde0cb09fdaa251e7e3ac.
-  Actual Windows executable help/startup and final ZIP source hashes passed.
+  Status: Windows executable built; 8/8 checks passed on each Linux/Windows job
+  in run 44662060524 for source commit c3b11f59ad2ae562ba06590587bdcaecfd6984b3.
+  Actual Windows executable help/startup, merged controls and final ZIP hashes passed.
   Evidence: docs/CI_VERIFICATION.txt
 
 WINDOWS_DISTRIBUTION
-  File: dist/OpticalAudio_Windows_x64.zip
-  SHA256: 381df4a96756abe28d054698e5f7a1fb18a394af5f23e821d665f9c9fc223c7d
-  Source, executable and run.cmd included. Exact external CI package preserved.
+  File: dist/OpticalAudio_Unified_UI_Windows_x64.zip
+  SHA256: f18287240d114291e5e8bd7ed0475c279af04f684b4203ad33ebade93bbc1bf0
+  Source, executable, run.cmd, build record and UI screenshots included.
+  Exact external CI package preserved.
 
 NATIVE_HARDWARE_ENDPOINT
   Strict optical CPU topology + discrete D3D12 + default audio device required.

@@ -1,0 +1,17 @@
+Optical Audio unified interface v0.2.0
+Source: c3b11f59ad2ae562ba06590587bdcaecfd6984b3
+External CI: https://github.com/randogelist/merge-audio-optical/actions/runs/44662060524
+
+Windows executable compiled; 8/8 Linux and 8/8 Windows tests passed.
+Default audio PCM/history match the original renderer exactly.
+33 sound settings, 10 original operators, mute history and invalid-input
+atomicity passed differential/control checks.
+Actual Windows UI check passed: 33 controls, 9 slots, 42 edit groups,
+keyboard navigation, original optical interactions, bounds and 3 screenshots.
+All three captured layouts were visually reviewed.
+All 120 pinned engine files match their original hashes inside the ZIP.
+
+The ZIP is the exact external CI artifact, including source, executable,
+run.cmd, generated build evidence and three real Windows UI captures.
+Full optical startup, audible playback and combined timing on the required
+native CPU/GPU/audio hardware remain unverified.

@@ -3,7 +3,7 @@ BRANCH = main
 PROJECT_GOAL = UNRESOLVED
 LOCAL_TARGET = Merge the optical and audio interfaces in the combined application, preserving both engines' underlying logic.
 SCOPE = Computational integration requested on 2026-11-20.
-STATE = Unified interface v0.2.0 prepared; external compilation, tests and actual Windows UI/layout checks pending. Previously published v0.1.0 remains the prior verified baseline.
+STATE = Unified interface v0.2.0 externally compiled and tested; actual Windows controls and three captured layouts verified; one-ZIP runner published. Full target-machine GPU/audio execution remains unverified.
 
 PINNED_AUDIO = cfefe233bc41c207857f121ff17e72239c54434d
 PINNED_OPTICAL = 59edfd424297730f912c64d6e4f8a63e40c9b35f
@@ -13,15 +13,17 @@ Implemented: verified observer raster -> grayscale area map -> accepted-presenta
 New interface: one window with Optical, Operators and Sound pages; 33 original DSP controls and 9 original-kernel operator slots; validated settings applied at block boundaries; mute preserves synthesis history. Default routes reproduce the original native API; custom grayscale routes use original binary bitplane kernels and monitor normalization.
 Current sound profile is stateful sonification. The separate reversible binary codec is not the live output path.
 
-VALIDATED_SOURCE_COMMIT = a13b87c6bad321a9c64dde0cb09fdaa251e7e3ac
-EXTERNAL_CI = https://github.com/randogelist/merge-audio-optical/actions/runs/44659865506
-EXTERNAL_CI_RESULT = SUCCESS; Windows executable compiled; 7/7 Linux and 7/7 Windows checks; all 120 upstream files match their pinned Git blob hashes in both the build tree and final ZIP. Actual executable --audio-off --help startup passed.
-PACKAGE = dist/OpticalAudio_Windows_x64.zip
-PACKAGE_SHA256 = 381df4a96756abe28d054698e5f7a1fb18a394af5f23e821d665f9c9fc223c7d
+VALIDATED_SOURCE_COMMIT = c3b11f59ad2ae562ba06590587bdcaecfd6984b3
+EXTERNAL_CI = https://github.com/randogelist/merge-audio-optical/actions/runs/44662060524
+EXTERNAL_CI_RESULT = SUCCESS; Windows executable compiled; 8/8 Linux and 8/8 Windows checks; all 120 upstream files match their pinned Git blob hashes in both the build tree and final ZIP. Actual executable --audio-off --help startup passed.
+UI_EVIDENCE = --ui-check passed: 33 sound controls, 9 layer slots, 42 edit groups, mute, keyboard navigation and original optical buttons; 3 distinct 981x728 Windows captures; no engine or playback device opened. Captures visually inspected for fit, readability and preserved canvas.
+AUDIO_EVIDENCE = Default PCM and history exact against original native renderer; all 33 settings compared through 198 blocks; all 10 operators through 120 binary-reference blocks; mute history and invalid-input atomicity preserved.
+PACKAGE = dist/OpticalAudio_Unified_UI_Windows_x64.zip
+PACKAGE_SHA256 = f18287240d114291e5e8bd7ed0475c279af04f684b4203ad33ebade93bbc1bf0
 PACKAGE_ORIGIN = Unchanged Windows CI artifact for the validated source commit. The subsequent publication commit changes only documentation and distribution files; no implementation or tests change.
 PACKAGING_CORRECTION = The workflow restores exact locked bytes after git archive line-ending conversion and checks all originals inside the ZIP before upload.
 VALIDATION = No local compiler, engine, runtime test, Lean, Lake or kernel execution. Full native Windows hardware/audio run remains unverified.
-OPEN = v0.2.0 external build, differential controls tests and Windows UI checks; native target-machine full startup and audible playback; combined FPS and physical audio/video latency.
-NEXT_SCOPED_ENDPOINT = Complete external interface verification and publish the updated one-ZIP runner, then collect native hardware measurements.
+OPEN = Native target-machine full startup and audible playback; combined FPS and physical audio/video latency.
+NEXT_SCOPED_ENDPOINT = Collect a native run on the required CPU/GPU/audio hardware and review combined timing and sound. This is a suggested follow-up, not a replacement project goal.
 
 COMMAND_STATE = No parse collection active. No prior project goal is replaced by this local implementation target.

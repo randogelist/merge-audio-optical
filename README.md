@@ -16,14 +16,23 @@ Audio changes are applied at audio-block boundaries. Muting silences the output 
 
 ## Run
 
-The unified interface is currently prepared for external verification. Its new
-bundle is named `OpticalAudio_Unified_UI_Windows_x64.zip`; the older download
-below is the previously verified v0.1.0 baseline. The new CI bundle includes
-`docs/BUILD_EVIDENCE.txt` and actual Windows captures in `docs/ui-preview/`.
+Download **[OpticalAudio_Unified_UI_Windows_x64.zip](dist/OpticalAudio_Unified_UI_Windows_x64.zip)**, extract it, then open **`run.cmd`**. The package contains `OpticalAudio.exe`, the complete pinned source, actual Windows UI screenshots and a generated build record. No compiler or separate audio DLL is needed to run it. [SHA-256](dist/OpticalAudio_Unified_UI_SHA256.txt) · [Verification record](docs/CI_VERIFICATION.txt)
 
-Download **[OpticalAudio_Windows_x64.zip](dist/OpticalAudio_Windows_x64.zip)**, extract it, then open **`run.cmd`**. The package contains `OpticalAudio.exe` and the complete pinned source. No compiler or separate audio DLL is needed to run it. [SHA-256](dist/SHA256.txt) · [Verification record](docs/CI_VERIFICATION.txt)
+After saving the ZIP in Downloads, this one command extracts and starts it from Windows Command Prompt:
 
-The published ZIP is the unchanged artifact from [successful external CI run 44659865506](https://github.com/randogelist/merge-audio-optical/actions/runs/44659865506), built from commit `a13b87c6bad321a9c64dde0cb09fdaa251e7e3ac`.
+```cmd
+mkdir "%TEMP%\OpticalAudioUnifiedUI" 2>nul & tar.exe -xf "%USERPROFILE%\Downloads\OpticalAudio_Unified_UI_Windows_x64.zip" -C "%TEMP%\OpticalAudioUnifiedUI" && call "%TEMP%\OpticalAudioUnifiedUI\run.cmd"
+```
+
+The published ZIP is the unchanged artifact from [successful external CI run 44662060524](https://github.com/randogelist/merge-audio-optical/actions/runs/44662060524), built from commit `c3b11f59ad2ae562ba06590587bdcaecfd6984b3`. All eight tests passed on Linux and Windows. The actual Windows UI check exercised 33 sound settings, nine operator slots, mute, keyboard navigation and original optical buttons, then captured all three pages. These captures were visually reviewed for layout.
+
+The ZIP's `docs/BUILD_EVIDENCE.txt` records its completed Windows verification. Its source-state documents describe the candidate at the moment CI began; the generated build record supplies the subsequent results. The published executable and source are the exact CI outputs.
+
+### Interface preview
+
+Actual Windows capture of the Sound page. The diagnostic canvas is explicitly labeled; engines and playback devices are idle for this layout check. [Optical page](docs/ui-preview/optical.png) · [Operators page](docs/ui-preview/operators.png)
+
+![Merged Sound controls and persistent optical canvas](docs/ui-preview/sound.png)
 
 The existing six views, loop controls, Pause, Step, restart, GPU verification and timing output remain available. The default is the original MF08 view at 1080 × 1080. Optical timing rows are written to `%USERPROFILE%\OpticalAudio_Timings.csv`; closing the application prints the original performance summary and additional audio counters.
 
