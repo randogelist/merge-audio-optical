@@ -1,0 +1,5 @@
+include native/audio_anchor.h native/audio_anchor.c
+include gui/v6/src/sound.h gui/v6/src/sound.c
+include gui/v6/src/sound_fx.h gui/v6/src/sound_fx.c
+include gui/v6/src/hadamard.h gui/v6/src/hadamard.c
+recursive-include protocol *.md

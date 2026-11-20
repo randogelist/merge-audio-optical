@@ -1,0 +1,7 @@
+/build/
+/build-*/
+/.tools/
+*.csv
+*.wav
+*.exe
+__pycache__/

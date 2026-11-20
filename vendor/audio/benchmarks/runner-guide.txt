@@ -1,0 +1,112 @@
+XY400 Trio RateSigma v1 | Windows x64
+
+Run from any Windows Command Prompt directory
+
+Save XY400_Trio_RateSigma_v1_Windows_x64.zip in Downloads and paste this line.
+
+mkdir "%TEMP%\XY400RateSigmaV1" 2>nul & tar.exe -xf "%USERPROFILE%\Downloads\XY400_Trio_RateSigma_v1_Windows_x64.zip" -C "%TEMP%\XY400RateSigmaV1" && "%TEMP%\XY400RateSigmaV1\run.cmd" --trials 4 --seconds 4 --frames 1048576
+
+The executable processes audio in memory. Each frame pair contains one binary
+8x8 image and a second, independently generated canonical mono PCM input.
+The encoder and decoder serve both orders concurrently. The waveform codec
+always uses the original 400 image/s and 44,100 samples/s format. Uncapping
+changes how fast the CPU processes these frames. Playback stays closed.
+
+Experimental setup
+
+The program verifies a shared unified L3 and pins the generator, encoder and
+decoder to three distinct physical cores, using one logical processor per
+core. It chooses the placement once for the whole suite. Four reusable slots
+connect the workers. If all four slots are in flight, the producer waits for
+both readers to finish with the oldest slot before it reuses that slot.
+The default run uses four distinct random OS seeds, one per pair of runs.
+
+The paced run releases M = 400 * seconds frame pairs on a 400 Hz grid. The
+uncapped run processes N = --frames pairs as soon as the pipeline permits.
+The paced run goes first for seeds 1 and 3, the uncapped run first for seeds
+2 and 4. Both runs start at frame zero with the same seed, encoding phase and
+source streams. The first M input fingerprints must match. Every frame in
+each run is checked for exact reconstruction in both directions. For the
+reverse order the input is a valid PCM codeword from the optical codec.
+
+Reading the numbers
+
+UNCAPPED RATE divides the total number of processed frame pairs by the sum
+of the uncapped measured intervals. One pair contains one image round trip
+and one canonical PCM round trip. A rate of R pairs/s therefore gives R
+round trips/s in each direction, or 2R in total. Each timed interval begins
+at the generator's first actual offer and ends when both final round trips
+have been checked. This includes initial filling, queue waits and draining.
+Setup, thread joins and statistical calculations are outside the interval.
+The result measures this instrumented CPU pipeline under the load present.
+For a longer observation increase --frames (up to 4194304) or --trials.
+
+The two timing sigmas use the same definitions in both runs. All times are
+reported in microseconds and use the population standard deviation.
+
+  latency[i] = completion[i] - actual_offer[i]
+  gap[i]     = completion[i] - completion[i-1]   for i >= 1
+
+The generator timestamps an offer before waiting for ring space and creating
+the two inputs. For the paced run this timestamp follows the wait for the
+nominal release. Latency therefore includes backpressure, computation and
+worker scheduling from the actual offer onward. PACED_400 separately counts
+round trips arriving after their deadline on the original 2.5 ms grid. This
+deadline also includes scheduler delay before an actual offer. Uncapped inputs
+have no periodic deadline. A late paced result can coexist with exact pixels
+and PCM in both runs.
+
+The full-run tables give mean, sigma, nearest-rank p99 and maximum latency,
+plus mean and sigma of the gap between successive completions. MATCHED
+compares corresponding first-M frames (M-1 gaps per path) for each seed.
+POOLED MATCHED SIGMA combines those observations across all seeds, including
+variation of the seed means. It excludes gaps between different runs. Delta
+is uncapped minus paced. The first M uncapped frames form a short burst,
+whereas the same M paced frames span several seconds. Rare scheduling delays
+can therefore land in one observation window alone. The full uncapped table
+also describes the longer run. A signed delta is an observed change without
+a statistical significance claim.
+
+MATCHED PCM measures signal amplitude. The decoder copies the actual forward
+encoded PCM for the first M frames in both runs, after its completion
+timestamp and before the slot is released. This adds work to the matched
+portion of both runs. The program concatenates the 110/111/110/110 valid
+samples, calculates their amplitude standard deviation in signed PCM16
+counts and directly compares every valid sample between runs. Identical
+samples necessarily give identical amplitude sigma. The prefix check uses
+both source-stream fingerprints as a separate check.
+
+At default settings there are 1600 pairs and 176400 valid forward samples
+in each matched run. As a reproducible check, after extracting, run
+
+"%TEMP%\XY400RateSigmaV1\run.cmd" --seed 0xffe7cb3fff52f2fa --seconds 4 --frames 1048576
+
+Expected matched hashes: 09f1345eab6c3033 and 8438b0961ac9d6df.
+Expected matched amplitude sigma: 159.229309 PCM16 counts in both runs.
+The timing sigma and rate depend on the machine and its current workload.
+
+Options and exits
+
+--trials 1..64     Number of seed pairs. Default 4 for fresh OS seeds.
+--seconds 1..60    Duration of the paced schedule. Default 4.
+--frames M..4194304
+                   Uncapped frame pairs per seed, default 1048576.
+--seed decimal|0xHEX
+                   Select one repeatable seed. With --trials, select a
+                   deterministic sequence starting at the supplied seed.
+--baseline         Use the first three distinct physical cores when testing
+                   on a machine without usable L3 topology information.
+--help             Print syntax.
+
+Exit 0 requires exact outputs, matching PCM and zero paced deadline misses.
+Exit 1 signals a setup, measurement, correctness or paced timing failure.
+The executable prints exactness and paced timeliness separately. Exit 2
+indicates an invalid command line.
+
+Rebuilding
+
+C11 sources are under src/. From the extracted folder with Zig on Windows:
+
+zig cc -O3 -std=c11 -target x86_64-windows-gnu src/main.c src/tri.c src/stats.c src/signal_stats.c src/platform.c src/topology.c src/source.c src/seed.c src/codec.c src/selftest.c -lbcrypt -o XY400_Trio_RateSigma.exe
+
+On Linux use cc -O3 -std=c11 -pthread src/*.c -lm -o xy400-rate.

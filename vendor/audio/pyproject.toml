@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=70.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "audio-anchor"
+version = "0.1.0"
+description = "Render square grayscale frames as audio with the XY400 CPU engine"
+requires-python = ">=3.9"
+readme = "README.md"
+
+[project.urls]
+Repository = "https://github.com/randogelist/Audio_Engine"
+
+[tool.setuptools]
+packages = ["audio_anchor"]
+
+[tool.setuptools.data-files]
+"share/audio-anchor/protocol" = ["protocol/VXY1.md"]

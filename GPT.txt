@@ -1,0 +1,19 @@
+REPOSITORY = randogelist/merge-audio-optical
+BRANCH = main
+PROJECT_GOAL = UNRESOLVED
+LOCAL_TARGET = Combine Audio_Engine and CCD-CACHE-RAM-PCIE-GPU into an optical-audio application without changing either engine's logic.
+SCOPE = Computational integration requested on 2026-11-20.
+STATE = Implementation prepared; external CI pending.
+
+PINNED_AUDIO = cfefe233bc41c207857f121ff17e72239c54434d
+PINNED_OPTICAL = 59edfd424297730f912c64d6e4f8a63e40c9b35f
+ENGINE_SOURCE_POLICY = Preserve vendored sources byte-for-byte; change only the additive adapter unless the user changes scope.
+
+Implemented: verified observer raster -> grayscale area map -> accepted-presentation gate -> bounded audio queue -> original Audio-Anchor API -> Windows stereo PCM playback. Existing optical views, UI, state evolution, adaptive controller, GPU readback verification and CPU placement are preserved.
+Current sound profile is stateful sonification. The separate reversible binary codec is not the live output path.
+
+VALIDATION = Static source inspection completed. No local compiler, engine, runtime test, Lean, Lake or kernel execution. External GitHub Actions compilation and portable tests prepared. Full native Windows hardware/audio run remains unverified.
+OPEN = External CI results; native target-machine startup and audible playback; combined FPS and physical audio/video latency.
+NEXT_SCOPED_ENDPOINT = Build and pass external CI, then run the packaged application on the original admitted Windows hardware.
+
+COMMAND_STATE = No parse collection active. No prior project goal is replaced by this local implementation target.

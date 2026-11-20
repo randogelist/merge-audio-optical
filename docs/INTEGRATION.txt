@@ -1,0 +1,83 @@
+OPTICAL_AUDIO_INTEGRATION v0.1.0
+
+LOCAL TARGET
+Combine Audio_Engine and CCD-CACHE-RAM-PCIE-GPU into one optical-audio
+application without changing either engine's logic.
+
+UPSTREAM INPUTS
+Audio: cfefe233bc41c207857f121ff17e72239c54434d.
+Optical: 59edfd424297730f912c64d6e4f8a63e40c9b35f.
+Source identity is recorded per file in upstream-lock.json.
+
+EXACT DATA CHAIN
+Original optical state -> selected observer raster I_n -> unchanged verified
+GPU upload -> first accepted DXGI presentation -> owned grayscale plane G_n
+-> bounded audio input queue -> original stateful Audio-Anchor renderer
+-> interleaved signed PCM16 -> WinMM default stereo output.
+
+The raster uses native uint32 words 0xFFRRGGBB, top row first. Windows x64
+memory order is B,G,R,A. Per input pixel define
+  Y = (77*R + 150*G + 29*B + 128) >> 8.
+The alpha byte is ignored. This is a specified integer mapping, with no
+claim that it computes linear-light radiometric luminance.
+
+Map Y to an 8x8 plane using exact area weights on eighth-pixel coordinates.
+Each output cell has integer area L^2. Round the weighted mean by adding
+floor(L^2/2) before division. This is the same reduction used by the pinned
+Audio-Anchor input adapter. Passing this 8x8 plane to the existing C API
+therefore yields the same PCM/history as passing the full LxL Y plane from
+the same initial renderer state. The differential test exercises this edge.
+
+PRESENTER BOUNDARY
+Only calls made by the original main.c are redirected in optical_host.c.
+The real presenter functions run once with the original arguments; their
+result and readback hash are returned unchanged. The source pixel pointer
+is consumed during upload only, while its lifetime is guaranteed.
+
+The audio snapshot is prepared only after successful verified upload. A
+successful first draw publishes it once. Busy/hidden draws retain it for
+retry. A newer successful upload replaces an unpresented snapshot. A
+successful shape reset clears pending audio; a rejected reset does not.
+Palette-only draw calls repeat no publication. The tap represents the raw
+observer raster before GPU hue/palette/exposure/contrast transformations.
+
+THREADS AND CLOCKS
+Optical workers, producer, GPU worker, GUI and CSV writer are original.
+The audio worker owns one aa_renderer and serializes all calls.
+It renders 120 stereo frames at 48000 Hz per block. Two blocks per output
+header, four headers, give 20 ms of queued device PCM.
+
+The input queue stores 16 owned 64-byte images. Short queue bookkeeping
+uses an SRW lock; no synthesis or audio-device call occurs under it or on
+the GPU publication thread. On overflow a new input is dropped and counted.
+When no fresh image is available, reuse the held image at the audio sample
+clock. This invokes the existing held-image decay, not a rewritten DSP.
+
+GPU acceptance is not a physical display timestamp. PCM queueing is not
+an acoustic timestamp. The current version provides causal audio from
+accepted rasters, with buffering; it does not claim sample-accurate physical
+audio/video synchronization, lossless sonification or guaranteed 400 FPS.
+
+SHUTDOWN AND FAILURE
+The original entrypoint first stops/joins optical producers and closes its
+presenter. Then the wrapper signals and joins the audio worker, resets the
+device and releases returned headers. Device storage is static, so a failed
+driver cleanup does not leave callbacks pointing into freed stack memory.
+Device errors are reported and become a nonzero combined exit status while
+allowing the original optical work to finish. --audio-off omits sound.
+
+PRESERVATION CLAIM AND LIMIT
+Engine implementation files are copied byte-for-byte. Their mathematical
+operators, synthesis profile, APIs and scheduling policy are unchanged.
+Additional runtime work can change observed timing and therefore inputs to
+the original adaptive-quality controller; no identical wall-clock trajectory
+or unchanged FPS is claimed. The original strict CPU topology and discrete
+GPU admission rules remain enforced.
+
+VERIFICATION
+Local work: source preparation and static inspection only.
+External CI: Windows executable compilation; portable differential tests;
+presentation-gate tests; original audio and optical mathematical oracles;
+source identity checks. Exact CI run/commit evidence is recorded in GPT.txt.
+Native Windows: required for actual CPU topology, GPU, audible playback,
+throughput and end-to-end latency. No such measurement is supplied by CI.

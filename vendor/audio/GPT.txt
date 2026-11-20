@@ -1,0 +1,7 @@
+Audio-Anchor project state
+Repository: randogelist/Audio_Engine
+Branch: main
+Initial measured endpoint: native Windows x64 reversible 8x8 binary image / mono PCM16 pipeline. The first anchor and its replay settings are in benchmarks/xy400-trio-ratesigma-v1.md. The corresponding C11 implementation is in src/.
+A new performance measurement should identify its inputs, workload, units, elapsed interval and correctness checks so it can be compared with this anchor.
+
+The sole anchored interchange format is the VXY1 input packet in protocol/VXY1.md. Audio-Anchor 0.1.0 is an installable C11 library with public header native/audio_anchor.h and CMake target AudioAnchor::audio_anchor. The C API renders packed VXY1 frames or a borrowed square gray8 plane using the default v6 synthesis profile. Each renderer owns one stream of history. dist/ contains the portable C source package, prebuilt Windows x64 SDK, optional Python wheel and fixed-window v6 GUI. examples/c/ is a standalone C consumer.

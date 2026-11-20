@@ -1,0 +1,28 @@
+OPTICAL_AUDIO_INTEGRATION_v0_1_0
+  Contract: docs/INTEGRATION.txt
+  Sources: src/optical_host.c, src/bridge.c, src/frame_map.c, src/audio_output.c
+  User constraint: neither engine's logic is changed.
+
+PINNED_UPSTREAM_IDENTITY
+  Manifest: upstream-lock.json
+  Check: scripts/verify_upstream.py
+  Audio cfefe233bc41c207857f121ff17e72239c54434d
+  Optical 59edfd424297730f912c64d6e4f8a63e40c9b35f
+
+GRAY_REDUCTION_PCM_EQUIVALENCE
+  Test: tests/frame_map_test.c
+  Exact samples and persistent renderer history compared against the original
+  Audio-Anchor full-size gray8 input path.
+
+ACCEPTED_PRESENTATION_GATE
+  Test: tests/presenter_bridge_test.c
+  Retry/failure/replacement/ownership/shape reset and once-only publication.
+
+EXTERNAL_BUILD_AND_ORACLES
+  Workflow: .github/workflows/build.yml
+  Status: pending first integrated execution; see GPT.txt for subsequent evidence.
+
+NATIVE_HARDWARE_ENDPOINT
+  Strict optical CPU topology + discrete D3D12 + default audio device required.
+  Actual audible playback, combined FPS and physical latency are not inferred
+  from hosted CI or from upstream benchmark results.

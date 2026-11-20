@@ -1,0 +1,106 @@
+name: Build and verify optical audio
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    name: Portable integration and upstream oracles
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify unchanged upstream snapshots
+        run: python scripts/verify_upstream.py --restore-line-endings
+      - name: Configure and build portable tests
+        run: |
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON
+          cmake --build build --parallel 2
+      - name: Run integration and differential tests
+        run: ctest --test-dir build --output-on-failure --no-tests=error
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: portable-test-log
+          path: build/Testing/Temporary/LastTest.log
+          if-no-files-found: ignore
+
+  windows:
+    name: Windows x64 build and portable tests
+    runs-on: windows-2022
+    defaults:
+      run:
+        shell: pwsh
+    env:
+      ZIG_GLOBAL_CACHE_DIR: ${{ runner.temp }}/zig-cache
+    steps:
+      - name: Preserve upstream file bytes at checkout
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify unchanged upstream snapshots
+        run: python scripts/verify_upstream.py --restore-line-endings
+      - name: Install pinned Zig 0.14.1
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $archive = "$env:RUNNER_TEMP/zig-0.14.1.zip"
+          Invoke-WebRequest 'https://ziglang.org/download/0.14.1/zig-x86_64-windows-0.14.1.zip' -OutFile $archive
+          # Official https://ziglang.org/download/index.json, 0.14.1 / x86_64-windows.
+          $expected = '554f5378228923ffd558eac35e21af020c73789d87afeabf4bfd16f2e6feed2c'
+          if ((Get-FileHash $archive -Algorithm SHA256).Hash.ToLowerInvariant() -ne $expected) {
+            throw 'Zig archive SHA-256 mismatch'
+          }
+          Expand-Archive -LiteralPath $archive -DestinationPath $env:RUNNER_TEMP
+          "$env:RUNNER_TEMP/zig-x86_64-windows-0.14.1" | Out-File $env:GITHUB_PATH -Encoding utf8 -Append
+      - name: Configure and compile Windows runner and tests
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          python -m pip install ninja==1.11.1.1
+          $zig = "$env:RUNNER_TEMP/zig-x86_64-windows-0.14.1/zig.exe"
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON "-DOA_ZIG_EXECUTABLE=$zig"
+          cmake --build build --parallel 2
+      - name: Run device-independent tests
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          ctest --test-dir build --output-on-failure --no-tests=error
+      - name: Package executable and complete pinned source
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          $stage = "$env:RUNNER_TEMP/OpticalAudio_Windows_x64"
+          $sourceArchive = "$env:RUNNER_TEMP/source.zip"
+          git archive --format=zip "--output=$sourceArchive" HEAD
+          Expand-Archive -LiteralPath $sourceArchive -DestinationPath $stage
+          Copy-Item build/OpticalAudio.exe "$stage/OpticalAudio.exe"
+          New-Item -ItemType Directory -Path dist -Force | Out-Null
+          Compress-Archive -Path "$stage/*" -DestinationPath dist/OpticalAudio_Windows_x64.zip
+          Get-FileHash dist/OpticalAudio_Windows_x64.zip -Algorithm SHA256 |
+            Format-List | Out-File dist/SHA256.txt -Encoding utf8
+          'Hosted CI checks compilation, source integrity, mapping, presentation gating and mathematical oracles. Full optical startup requires the original CPU topology and a D3D12 device; audible playback requires a Windows audio device.' |
+            Out-File dist/VALIDATION.txt -Encoding utf8
+      - uses: actions/upload-artifact@v4
+        with:
+          name: OpticalAudio-Windows-x64
+          path: |
+            dist/OpticalAudio_Windows_x64.zip
+            dist/SHA256.txt
+            dist/VALIDATION.txt
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: windows-test-log
+          path: build/Testing/Temporary/LastTest.log
+          if-no-files-found: ignore

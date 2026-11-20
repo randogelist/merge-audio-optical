@@ -1,0 +1,119 @@
+name: C package
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/c-package.yml'
+      - 'CMakeLists.txt'
+      - 'cmake/**'
+      - 'native/**'
+      - 'gui/v6/src/hadamard.*'
+      - 'gui/v6/src/sound*'
+      - 'examples/c/**'
+      - 'protocol/**'
+      - 'dist/AudioAnchor_C_SDK_*_Windows_x64.zip'
+  pull_request:
+    paths:
+      - '.github/workflows/c-package.yml'
+      - 'CMakeLists.txt'
+      - 'cmake/**'
+      - 'native/**'
+      - 'gui/v6/src/hadamard.*'
+      - 'gui/v6/src/sound*'
+      - 'examples/c/**'
+      - 'protocol/**'
+      - 'dist/AudioAnchor_C_SDK_*_Windows_x64.zip'
+
+permissions:
+  contents: read
+
+jobs:
+  consumer:
+    name: ${{ matrix.os }} / ${{ matrix.package }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2022]
+        package: [static, shared]
+        include:
+          - os: windows-2022
+            package: packaged-sdk
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build, install and relocate the source package
+        if: matrix.package != 'packaged-sdk'
+        env:
+          PACKAGE_KIND: ${{ matrix.package }}
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          $options = @('-DCMAKE_BUILD_TYPE=Release')
+          if ($IsWindows) { $options += @('-G', 'Visual Studio 17 2022', '-A', 'x64') }
+          if ($env:PACKAGE_KIND -eq 'shared') { $options += '-DBUILD_SHARED_LIBS=ON' }
+          cmake -S . -B build @options
+          cmake --build build --config Release
+          cmake --install build --config Release --prefix "$env:RUNNER_TEMP/original"
+          Move-Item "$env:RUNNER_TEMP/original" "$env:RUNNER_TEMP/sdk"
+
+      - name: Unpack the distributed Windows x64 SDK
+        if: matrix.package == 'packaged-sdk'
+        run: |
+          Expand-Archive dist/AudioAnchor_C_SDK_0.1.0_Windows_x64.zip "$env:RUNNER_TEMP/sdk"
+
+      - name: Build an independent consumer against the installed package
+        env:
+          PACKAGE_KIND: ${{ matrix.package }}
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          $prefix = "$env:RUNNER_TEMP/sdk"
+          $utf8 = [Text.UTF8Encoding]::new($false, $true)
+          $sourceSpec = $utf8.GetString([IO.File]::ReadAllBytes("$env:GITHUB_WORKSPACE/protocol/VXY1.md"))
+          $installedSpec = $utf8.GetString([IO.File]::ReadAllBytes("$prefix/share/audio-anchor/protocol/VXY1.md"))
+          if (-not [string]::Equals($installedSpec.Replace("`r`n", "`n"), $sourceSpec.Replace("`r`n", "`n"),
+                                   [StringComparison]::Ordinal)) { throw 'VXY1 specification mismatch' }
+          $example = if ($env:PACKAGE_KIND -eq 'packaged-sdk') { "$prefix/examples/c" } else { "examples/c" }
+          Copy-Item -LiteralPath $example -Destination "$env:RUNNER_TEMP/consumer" -Recurse
+          $options = @('-DCMAKE_BUILD_TYPE=Release', "-DCMAKE_PREFIX_PATH=$prefix")
+          if ($IsWindows) { $options += @('-G', 'Visual Studio 17 2022', '-A', 'x64') }
+          cmake -S "$env:RUNNER_TEMP/consumer" -B "$env:RUNNER_TEMP/consumer-build" @options
+          cmake --build "$env:RUNNER_TEMP/consumer-build" --config Release
+
+      - name: Render and verify a one-second PCM16 WAV
+        env:
+          PACKAGE_KIND: ${{ matrix.package }}
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          $exe = "$env:RUNNER_TEMP/consumer-build/audio_anchor_demo"
+          if ($IsWindows) {
+            $env:PATH = "$env:RUNNER_TEMP/sdk/bin;$env:PATH"
+            $exe = "$env:RUNNER_TEMP/consumer-build/Release/audio_anchor_demo.exe"
+          }
+          $output = "$env:RUNNER_TEMP/rendered.wav"
+          & $exe $output
+          $wav = [IO.File]::ReadAllBytes($output)
+          $ascii = [Text.Encoding]::ASCII
+          if ($wav.Length -lt 44 -or $ascii.GetString($wav, 0, 4) -ne 'RIFF' -or
+              $ascii.GetString($wav, 8, 4) -ne 'WAVE' -or $ascii.GetString($wav, 12, 4) -ne 'fmt ' -or
+              $ascii.GetString($wav, 36, 4) -ne 'data') { throw 'Invalid WAV header' }
+          $rate = [BitConverter]::ToUInt32($wav, 24)
+          $channels = [BitConverter]::ToUInt16($wav, 22)
+          $length = [BitConverter]::ToUInt32($wav, 40)
+          if ([BitConverter]::ToUInt16($wav, 20) -ne 1 -or [BitConverter]::ToUInt16($wav, 34) -ne 16 -or
+              $rate -eq 0 -or $channels -eq 0 -or $length -ne $rate * $channels * 2 -or
+              $wav.Length -ne $length + 44 -or [BitConverter]::ToUInt32($wav, 4) -ne $length + 36) {
+            throw 'Invalid PCM16 format or duration'
+          }
+          if (-not ($wav[44..($wav.Length - 1)] -ne 0)) { throw 'Rendered audio is silent' }
+          Write-Host "Verified $rate PCM frames, $channels channels, $length data bytes."
+          if ($env:PACKAGE_KIND -eq 'packaged-sdk') {
+            $bundledOutput = "$env:RUNNER_TEMP/bundled.wav"
+            & "$env:RUNNER_TEMP/sdk/bin/audio_anchor_demo.exe" $bundledOutput
+            if ((Get-FileHash $bundledOutput).Hash -ne (Get-FileHash $output).Hash) {
+              throw 'Bundled demo and MSVC consumer produced different WAVs'
+            }
+          }

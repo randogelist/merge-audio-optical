@@ -1,0 +1,849 @@
+{
+  "format": 1,
+  "files": [
+    {
+      "path": "vendor/audio/.github/workflows/c-package.yml",
+      "upstream_path": ".github/workflows/c-package.yml",
+      "repository": "randogelist/Audio_Engine",
+      "commit": "cfefe233bc41c207857f121ff17e72239c54434d",
+      "sha": "3f2c984bc33490b2edf89aafd12a1f19c5bdbedb"
+    },
+    {
+      "path": "vendor/audio/CMakeLists.txt",
+      "upstream_path": "CMakeLists.txt",
+      "repository": "randogelist/Audio_Engine",
+      "commit": "cfefe233bc41c207857f121ff17e72239c54434d",
+      "sha": "8389ff02402ec0e7aff54f1040bfbf8bab958446"
+    },
+    {
+      "path": "vendor/audio/GPT.txt",
+      "upstream_path": "GPT.txt",
+      "repository": "randogelist/Audio_Engine",
+      "commit": "cfefe233bc41c207857f121ff17e72239c54434d",
+      "sha": "ce5b551590c5caea0fe6301e4bf3143df7c67f34"
+    },
+    {
+      "path": "vendor/audio/INDEX-WORTHY.txt",
+      "upstream_path": "INDEX-WORTHY.txt",
+      "repository": "randogelist/Audio_Engine",
+      "commit": "cfefe233bc41c207857f121ff17e72239c54434d",
+      "sha": "5fa7d06fdea3522d6d91eabfdada29634b355e8c"
+    },
+    {
+      "path": "vendor/audio/MANIFEST.in",
+      "upstream_path": "MANIFEST.in",
+      "repository": "randogelist/Audio_Engine",
+      "commit": "cfefe233bc41c207857f121ff17e72239c54434d",
+      "sha": "46e75510263759d26438441487fb8790dffe1594"
+    },
+    {
+      "path": "vendor/audio/README.md",
+      "upstream_path": "README.md",
+      "repository": "randogelist/Audio_Engine",
+      "commit": "cfefe233bc41c207857f121ff17e72239c54434d",
+      "sha": "9f2497597924eb85f911c2b9998365d666bde0ee"
+    },
+    {
+      "path": "vendor/audio/audio_anchor/__init__.py",
+      "upstream_path": "audio_anchor/__init__.py",
+      "repository": "randogelist/Audio_Engine",
+      "commit": "cfefe233bc41c207857f121ff17e72239c54434d",
+      "sha": "8b484b7ebb2c2e15076244111f37cfe8f62bbc4d"
+    },
+    {
+      "path": "vendor/audio/audio_anchor/_frame.py",
+      "upstream_path": "audio_anchor/_frame.py",
+      "repository": "randogelist/Audio_Engine",
+      "commit": "cfefe233bc41c207857f121ff17e72239c54434d",
+      "sha": "b35743a3df4443da76422da0858cf5e48c2f6918"
+    },
+    {
+      "path": "vendor/audio/benchmarks/runner-guide.txt",
+      "upstream_path": "benchmarks/runner-guide.txt",
+      "repository": "randogelist/Audio_Engine",
+      "commit": "cfefe233bc41c207857f121ff17e72239c54434d",
+      "sha": "6f8a2666af1fff1f157415ee043e367ed9272e8a"
+    },
+    {
+      "path": "vendor/audio/benchmarks/xy400-trio-ratesigma-v1.md",
+      "upstream_path": "benchmarks/xy400-trio-ratesigma-v1.md",
+      "repository": "randogelist/Audio_Engine",
+      "commit": "cfefe233bc41c207857f121ff17e72239c54434d",
+      "sha": "8f5d721e777247b4d06151642e72eebe3410664a"
+    },
+    {
+      "path": "vendor/audio/cmake/AudioAnchorConfig.cmake.in",
+      "upstream_path": "cmake/AudioAnchorConfig.cmake.in",
+      "repository": "randogelist/Audio_Engine",
+      "commit": "cfefe233bc41c207857f121ff17e72239c54434d",
+      "sha": "359f038508d480d5f1a86bb37812b48c00d96f44"
+    },
+    {
+      "path": "vendor/audio/examples/c/CMakeLists.txt",
+      "upstream_path": "examples/c/CMakeLists.txt",
+      "repository": "randogelist/Audio_Engine",
+      "commit": "cfefe233bc41c207857f121ff17e72239c54434d",
+      "sha": "478e6796e7fa58bfcef0b7ce62d64443e47afaa1"
+    },
+    {
+      "path": "vendor/audio/examples/c/main.c",
+      "upstream_path": "examples/c/main.c",
+      "repository": "randogelist/Audio_Engine",
+      "commit": "cfefe233bc41c207857f121ff17e72239c54434d",
+      "sha": "b94a4e877b399045e9cf81fcff08f2dc18fdc4d2"
+    },
+    {
+      "path": "vendor/audio/gui/v6/src/application.manifest",
+      "upstream_path": "gui/v6/src/application.manifest",
+      "repository": "randogelist/Audio_Engine",
+      "commit": "cfefe233bc41c207857f121ff17e72239c54434d",
+      "sha": "70a2d29e6d1b5e276e0fc925170f24455fe3c5fb"
+    },
+    {
+      "path": "vendor/audio/gui/v6/src/bank_selftest.c",
+      "upstream_path": "gui/v6/src/bank_selftest.c",
+      "repository": "randogelist/Audio_Engine",
+      "commit": "cfefe233bc41c207857f121ff17e72239c54434d",
+      "sha": "8feb3366fcaf66effea88ac872f1798cc98072f6"
+    },
+    {
+      "path": "vendor/audio/gui/v6/src/bank_selftest.h",
+      "upstream_path": "gui/v6/src/bank_selftest.h",
+      "repository": "randogelist/Audio_Engine",
+      "commit": "cfefe233bc41c207857f121ff17e72239c54434d",
+      "sha": "7fdc577a22d8b29f4461c7c088c36ec4506a4952"
+    },
+    {
+      "path": "vendor/audio/gui/v6/src/catalog.c",
+      "upstream_path": "gui/v6/src/catalog.c",
+      "repository": "randogelist/Audio_Engine",
+      "commit": "cfefe233bc41c207857f121ff17e72239c54434d",
+      "sha": "9d50d4ad57fe9c3dd12e95afcc7a3a145e978c15"
+    },
+    {
+      "path": "vendor/audio/gui/v6/src/catalog.h",
+      "upstream_path": "gui/v6/src/catalog.h",
+      "repository": "randogelist/Audio_Engine",
+      "commit": "cfefe233bc41c207857f121ff17e72239c54434d",
+      "sha": "cf884a8c6c817a70e81e9a363ab82f2aa5862a10"
+    },
+    {
+      "path": "vendor/audio/gui/v6/src/catalog_plane.h",
+      "upstream_path": "gui/v6/src/catalog_plane.h",
+      "repository": "randogelist/Audio_Engine",
+      "commit": "cfefe233bc41c207857f121ff17e72239c54434d",
+      "sha": "1673cf560ee5f2fca9a44fa36901f5740a4eff9a"
+    },
+    {
+      "path": "vendor/audio/gui/v6/src/chain.c",
+      "upstream_path": "gui/v6/src/chain.c",
+      "repository": "randogelist/Audio_Engine",
+      "commit": "cfefe233bc41c207857f121ff17e72239c54434d",
+      "sha": "b96f15ae46e8fd28ef26d1ce730d9114fb64fe79"
+    },
+    {
+      "path": "vendor/audio/gui/v6/src/chain.h",
+      "upstream_path": "gui/v6/src/chain.h",
+      "repository": "randogelist/Audio_Engine",
+      "commit": "cfefe233bc41c207857f121ff17e72239c54434d",
+      "sha": "50556e45c44570df505e58e277ad06c6379cdb4a"
+    },
+    {
+      "path": "vendor/audio/gui/v6/src/engine_ui.c",
+      "upstream_path": "gui/v6/src/engine_ui.c",
+      "repository": "randogelist/Audio_Engine",
+      "commit": "cfefe233bc41c207857f121ff17e72239c54434d",
+      "sha": "c0df17fb35c74d3276a2a7d488c4bb6352be8cf3"
+    },
+    {
+      "path": "vendor/audio/gui/v6/src/engine_ui.h",
+      "upstream_path": "gui/v6/src/engine_ui.h",
+      "repository": "randogelist/Audio_Engine",
+      "commit": "cfefe233bc41c207857f121ff17e72239c54434d",
+      "sha": "bd71f3e6dc6ac825812882957969155e1c208b09"
+    },
+    {
+      "path": "vendor/audio/gui/v6/src/fader.c",
+      "upstream_path": "gui/v6/src/fader.c",
+      "repository": "randogelist/Audio_Engine",
+      "commit": "cfefe233bc41c207857f121ff17e72239c54434d",
+      "sha": "42e7af07005783230166365c8239fd95dbfb96fa"
+    },
+    {
+      "path": "vendor/audio/gui/v6/src/fader.h",
+      "upstream_path": "gui/v6/src/fader.h",
+      "repository": "randogelist/Audio_Engine",
+      "commit": "cfefe233bc41c207857f121ff17e72239c54434d",
+      "sha": "795fe2b238e4d55cd37797b5a49ef08505bf8f08"
+    },
+    {
+      "path": "vendor/audio/gui/v6/src/hadamard.c",
+      "upstream_path": "gui/v6/src/hadamard.c",
+      "repository": "randogelist/Audio_Engine",
+      "commit": "cfefe233bc41c207857f121ff17e72239c54434d",
+      "sha": "3ba33e68a1ce9c220f6d7b75069a9acbee10594f"
+    },
+    {
+      "path": "vendor/audio/gui/v6/src/hadamard.h",
+      "upstream_path": "gui/v6/src/hadamard.h",
+      "repository": "randogelist/Audio_Engine",
+      "commit": "cfefe233bc41c207857f121ff17e72239c54434d",
+      "sha": "fb4544e8aad4b952fdb5d65799cb32d16033870e"
+    },
+    {
+      "path": "vendor/audio/gui/v6/src/output.c",
+      "upstream_path": "gui/v6/src/output.c",
+      "repository": "randogelist/Audio_Engine",
+      "commit": "cfefe233bc41c207857f121ff17e72239c54434d",
+      "sha": "ac2f370171d7ff9203943e25acfdc9ad760dd6b1"
+    },
+    {
+      "path": "vendor/audio/gui/v6/src/output.h",
+      "upstream_path": "gui/v6/src/output.h",
+      "repository": "randogelist/Audio_Engine",
+      "commit": "cfefe233bc41c207857f121ff17e72239c54434d",
+      "sha": "0b344a4dd050cd975baa1332a80160085ccda77f"
+    },
+    {
+      "path": "vendor/audio/gui/v6/src/platform.c",
+      "upstream_path": "gui/v6/src/platform.c",
+      "repository": "randogelist/Audio_Engine",
+      "commit": "cfefe233bc41c207857f121ff17e72239c54434d",
+      "sha": "d3baa786e0cc1750bea095eb4e8df34cf4c4e30f"
+    },
+    {
+      "path": "vendor/audio/gui/v6/src/platform.h",
+      "upstream_path": "gui/v6/src/platform.h",
+      "repository": "randogelist/Audio_Engine",
+      "commit": "cfefe233bc41c207857f121ff17e72239c54434d",
+      "sha": "3e2fc7bc803a98d7da5e3d623acb9e903b4d79c1"
+    },
+    {
+      "path": "vendor/audio/gui/v6/src/resources.rc",
+      "upstream_path": "gui/v6/src/resources.rc",
+      "repository": "randogelist/Audio_Engine",
+      "commit": "cfefe233bc41c207857f121ff17e72239c54434d",
+      "sha": "d7e9db7767b91a791870f807ca8a1d970b354c17"
+    },
+    {
+      "path": "vendor/audio/gui/v6/src/seed.c",
+      "upstream_path": "gui/v6/src/seed.c",
+      "repository": "randogelist/Audio_Engine",
+      "commit": "cfefe233bc41c207857f121ff17e72239c54434d",
+      "sha": "3de9e8b698d0e19885d4be633e9b9b8cd01fd888"
+    },
+    {
+      "path": "vendor/audio/gui/v6/src/seed.h",
+      "upstream_path": "gui/v6/src/seed.h",
+      "repository": "randogelist/Audio_Engine",
+      "commit": "cfefe233bc41c207857f121ff17e72239c54434d",
+      "sha": "c17fce7c3a1b94c03ac7fbb7cd2dd765f9a246a7"
+    },
+    {
+      "path": "vendor/audio/gui/v6/src/session.c",
+      "upstream_path": "gui/v6/src/session.c",
+      "repository": "randogelist/Audio_Engine",
+      "commit": "cfefe233bc41c207857f121ff17e72239c54434d",
+      "sha": "b090860d0c7147afe5e47a6e822155c15176d312"
+    },
+    {
+      "path": "vendor/audio/gui/v6/src/session.h",
+      "upstream_path": "gui/v6/src/session.h",
+      "repository": "randogelist/Audio_Engine",
+      "commit": "cfefe233bc41c207857f121ff17e72239c54434d",
+      "sha": "06f134959e8c9f052989063a86e3b002019c8cfb"
+    },
+    {
+      "path": "vendor/audio/gui/v6/src/sound.c",
+      "upstream_path": "gui/v6/src/sound.c",
+      "repository": "randogelist/Audio_Engine",
+      "commit": "cfefe233bc41c207857f121ff17e72239c54434d",
+      "sha": "e50f0799770ef70d8eac06d4ae8814294146adf3"
+    },
+    {
+      "path": "vendor/audio/gui/v6/src/sound.h",
+      "upstream_path": "gui/v6/src/sound.h",
+      "repository": "randogelist/Audio_Engine",
+      "commit": "cfefe233bc41c207857f121ff17e72239c54434d",
+      "sha": "f4ddde17e21ef7e803d7b0ded37bbfb40f64d646"
+    },
+    {
+      "path": "vendor/audio/gui/v6/src/sound_fx.c",
+      "upstream_path": "gui/v6/src/sound_fx.c",
+      "repository": "randogelist/Audio_Engine",
+      "commit": "cfefe233bc41c207857f121ff17e72239c54434d",
+      "sha": "0a94d7f555259f2824d06b79ec94431b215433f6"
+    },
+    {
+      "path": "vendor/audio/gui/v6/src/sound_fx.h",
+      "upstream_path": "gui/v6/src/sound_fx.h",
+      "repository": "randogelist/Audio_Engine",
+      "commit": "cfefe233bc41c207857f121ff17e72239c54434d",
+      "sha": "ae8b2d38c9d477701339392deaccf84611f32d29"
+    },
+    {
+      "path": "vendor/audio/gui/v6/src/topology.c",
+      "upstream_path": "gui/v6/src/topology.c",
+      "repository": "randogelist/Audio_Engine",
+      "commit": "cfefe233bc41c207857f121ff17e72239c54434d",
+      "sha": "2d276c54fced7edc55a24c22d3d15eab4a1336f9"
+    },
+    {
+      "path": "vendor/audio/gui/v6/src/topology.h",
+      "upstream_path": "gui/v6/src/topology.h",
+      "repository": "randogelist/Audio_Engine",
+      "commit": "cfefe233bc41c207857f121ff17e72239c54434d",
+      "sha": "4002796618f7119bb27af38bcc6bd14baefce660"
+    },
+    {
+      "path": "vendor/audio/gui/v6/src/window.c",
+      "upstream_path": "gui/v6/src/window.c",
+      "repository": "randogelist/Audio_Engine",
+      "commit": "cfefe233bc41c207857f121ff17e72239c54434d",
+      "sha": "a2f4d6569fa89a84e6ce6551f05a810ba1613d46"
+    },
+    {
+      "path": "vendor/audio/native/audio_anchor.c",
+      "upstream_path": "native/audio_anchor.c",
+      "repository": "randogelist/Audio_Engine",
+      "commit": "cfefe233bc41c207857f121ff17e72239c54434d",
+      "sha": "c04060d73351c7ebb9cb1d05dc98cd1ea0209a5d"
+    },
+    {
+      "path": "vendor/audio/native/audio_anchor.h",
+      "upstream_path": "native/audio_anchor.h",
+      "repository": "randogelist/Audio_Engine",
+      "commit": "cfefe233bc41c207857f121ff17e72239c54434d",
+      "sha": "29c5310190d697831eefb886f80ab00dc6f2b211"
+    },
+    {
+      "path": "vendor/audio/protocol/VXY1.md",
+      "upstream_path": "protocol/VXY1.md",
+      "repository": "randogelist/Audio_Engine",
+      "commit": "cfefe233bc41c207857f121ff17e72239c54434d",
+      "sha": "be537c8424f347af25849085fed294068094ae1d"
+    },
+    {
+      "path": "vendor/audio/pyproject.toml",
+      "upstream_path": "pyproject.toml",
+      "repository": "randogelist/Audio_Engine",
+      "commit": "cfefe233bc41c207857f121ff17e72239c54434d",
+      "sha": "7a3ce8a1585e53205644fe239ce4f980a10849a3"
+    },
+    {
+      "path": "vendor/audio/run.cmd",
+      "upstream_path": "run.cmd",
+      "repository": "randogelist/Audio_Engine",
+      "commit": "cfefe233bc41c207857f121ff17e72239c54434d",
+      "sha": "534a3e88aa87592f9e81bac4459bf4a666f77b0a"
+    },
+    {
+      "path": "vendor/audio/setup.py",
+      "upstream_path": "setup.py",
+      "repository": "randogelist/Audio_Engine",
+      "commit": "cfefe233bc41c207857f121ff17e72239c54434d",
+      "sha": "bf2bb02273dfc7ca122bccf0f720bf23bbf519aa"
+    },
+    {
+      "path": "vendor/audio/src/codec.c",
+      "upstream_path": "src/codec.c",
+      "repository": "randogelist/Audio_Engine",
+      "commit": "cfefe233bc41c207857f121ff17e72239c54434d",
+      "sha": "bc63b1887f2e503128b6a282546f3248924a0132"
+    },
+    {
+      "path": "vendor/audio/src/codec.h",
+      "upstream_path": "src/codec.h",
+      "repository": "randogelist/Audio_Engine",
+      "commit": "cfefe233bc41c207857f121ff17e72239c54434d",
+      "sha": "8bfbe5c412b52084b1b6054d8eea8c785fc7520a"
+    },
+    {
+      "path": "vendor/audio/src/main.c",
+      "upstream_path": "src/main.c",
+      "repository": "randogelist/Audio_Engine",
+      "commit": "cfefe233bc41c207857f121ff17e72239c54434d",
+      "sha": "1b47792de23283d4fcd7bc9ed3e36419ca720f13"
+    },
+    {
+      "path": "vendor/audio/src/platform.c",
+      "upstream_path": "src/platform.c",
+      "repository": "randogelist/Audio_Engine",
+      "commit": "cfefe233bc41c207857f121ff17e72239c54434d",
+      "sha": "23bf06ea4145caedf37d638c1cde63a6b840e255"
+    },
+    {
+      "path": "vendor/audio/src/platform.h",
+      "upstream_path": "src/platform.h",
+      "repository": "randogelist/Audio_Engine",
+      "commit": "cfefe233bc41c207857f121ff17e72239c54434d",
+      "sha": "a93ed3d6337be2c709c03df391722f5a3724b02e"
+    },
+    {
+      "path": "vendor/audio/src/seed.c",
+      "upstream_path": "src/seed.c",
+      "repository": "randogelist/Audio_Engine",
+      "commit": "cfefe233bc41c207857f121ff17e72239c54434d",
+      "sha": "1d03b98704129bdce6524c388176ac88c7001643"
+    },
+    {
+      "path": "vendor/audio/src/seed.h",
+      "upstream_path": "src/seed.h",
+      "repository": "randogelist/Audio_Engine",
+      "commit": "cfefe233bc41c207857f121ff17e72239c54434d",
+      "sha": "e38e713465806dadb4631f8d51d4e7a0f43bc813"
+    },
+    {
+      "path": "vendor/audio/src/selftest.c",
+      "upstream_path": "src/selftest.c",
+      "repository": "randogelist/Audio_Engine",
+      "commit": "cfefe233bc41c207857f121ff17e72239c54434d",
+      "sha": "fdf3200252f2f9bba6da6f2f8941bbc246fb6f73"
+    },
+    {
+      "path": "vendor/audio/src/selftest.h",
+      "upstream_path": "src/selftest.h",
+      "repository": "randogelist/Audio_Engine",
+      "commit": "cfefe233bc41c207857f121ff17e72239c54434d",
+      "sha": "1326113a0b4823eefdc5540a88e093b56e30f625"
+    },
+    {
+      "path": "vendor/audio/src/signal_stats.c",
+      "upstream_path": "src/signal_stats.c",
+      "repository": "randogelist/Audio_Engine",
+      "commit": "cfefe233bc41c207857f121ff17e72239c54434d",
+      "sha": "a6bfefcee02f82a29878e62a1d20454974376c09"
+    },
+    {
+      "path": "vendor/audio/src/signal_stats.h",
+      "upstream_path": "src/signal_stats.h",
+      "repository": "randogelist/Audio_Engine",
+      "commit": "cfefe233bc41c207857f121ff17e72239c54434d",
+      "sha": "0f7de4668364215e801f2e3d670322a8a5e5a15e"
+    },
+    {
+      "path": "vendor/audio/src/source.c",
+      "upstream_path": "src/source.c",
+      "repository": "randogelist/Audio_Engine",
+      "commit": "cfefe233bc41c207857f121ff17e72239c54434d",
+      "sha": "56b7764bc8024390e180d9cd8f161a4a2f6e2b10"
+    },
+    {
+      "path": "vendor/audio/src/source.h",
+      "upstream_path": "src/source.h",
+      "repository": "randogelist/Audio_Engine",
+      "commit": "cfefe233bc41c207857f121ff17e72239c54434d",
+      "sha": "2d1e04b6c94f9b8a8fa0b9349ffbb490ba7e62f5"
+    },
+    {
+      "path": "vendor/audio/src/stats.c",
+      "upstream_path": "src/stats.c",
+      "repository": "randogelist/Audio_Engine",
+      "commit": "cfefe233bc41c207857f121ff17e72239c54434d",
+      "sha": "351814c0b6a85c43a7682ac7b1806a8ce355f753"
+    },
+    {
+      "path": "vendor/audio/src/stats.h",
+      "upstream_path": "src/stats.h",
+      "repository": "randogelist/Audio_Engine",
+      "commit": "cfefe233bc41c207857f121ff17e72239c54434d",
+      "sha": "fc7d5012aff0ce2ad64c43c66b6b2e842083f200"
+    },
+    {
+      "path": "vendor/audio/src/topology.c",
+      "upstream_path": "src/topology.c",
+      "repository": "randogelist/Audio_Engine",
+      "commit": "cfefe233bc41c207857f121ff17e72239c54434d",
+      "sha": "fdfa2873d7cff9873e5903d313533e0a7a3d96c8"
+    },
+    {
+      "path": "vendor/audio/src/topology.h",
+      "upstream_path": "src/topology.h",
+      "repository": "randogelist/Audio_Engine",
+      "commit": "cfefe233bc41c207857f121ff17e72239c54434d",
+      "sha": "6e66d8e53b73a3b4b625da6efb7a5e4a4f18a83f"
+    },
+    {
+      "path": "vendor/audio/src/tri.c",
+      "upstream_path": "src/tri.c",
+      "repository": "randogelist/Audio_Engine",
+      "commit": "cfefe233bc41c207857f121ff17e72239c54434d",
+      "sha": "95c506bc5df4c51d3760a1cf3d4f22d3dd78bc6e"
+    },
+    {
+      "path": "vendor/audio/src/tri.h",
+      "upstream_path": "src/tri.h",
+      "repository": "randogelist/Audio_Engine",
+      "commit": "cfefe233bc41c207857f121ff17e72239c54434d",
+      "sha": "9a23c8d4f0f18863bee26028345cae67cfb09bd5"
+    },
+    {
+      "path": "vendor/audio/tests/reference.c",
+      "upstream_path": "tests/reference.c",
+      "repository": "randogelist/Audio_Engine",
+      "commit": "cfefe233bc41c207857f121ff17e72239c54434d",
+      "sha": "806278af2ea383e73e11168e59f7c1ea81124a94"
+    },
+    {
+      "path": "vendor/audio/tests/test_api.py",
+      "upstream_path": "tests/test_api.py",
+      "repository": "randogelist/Audio_Engine",
+      "commit": "cfefe233bc41c207857f121ff17e72239c54434d",
+      "sha": "4ffb5d8936ca941ff0c5974460e7af54818c9df1"
+    },
+    {
+      "path": "vendor/optical/.gitattributes",
+      "upstream_path": ".gitattributes",
+      "repository": "randogelist/CCD-CACHE-RAM-PCIE-GPU",
+      "commit": "59edfd424297730f912c64d6e4f8a63e40c9b35f",
+      "sha": "336a8d00ceb0213a5a9a996ce3f32ae664437fe4"
+    },
+    {
+      "path": "vendor/optical/README.md",
+      "upstream_path": "README.md",
+      "repository": "randogelist/CCD-CACHE-RAM-PCIE-GPU",
+      "commit": "59edfd424297730f912c64d6e4f8a63e40c9b35f",
+      "sha": "87a6e8c284dd2dd6ba4a8a742ec0f2eb6ffea2e7"
+    },
+    {
+      "path": "vendor/optical/README.txt",
+      "upstream_path": "README.txt",
+      "repository": "randogelist/CCD-CACHE-RAM-PCIE-GPU",
+      "commit": "59edfd424297730f912c64d6e4f8a63e40c9b35f",
+      "sha": "afdaa5c4a19d555f326fba5dc305aa5db576e6fe"
+    },
+    {
+      "path": "vendor/optical/REDUCED_ALGEBRA.txt",
+      "upstream_path": "REDUCED_ALGEBRA.txt",
+      "repository": "randogelist/CCD-CACHE-RAM-PCIE-GPU",
+      "commit": "59edfd424297730f912c64d6e4f8a63e40c9b35f",
+      "sha": "bdabc3e3268a888b5323625f4f031cbb14cab67d"
+    },
+    {
+      "path": "vendor/optical/run.cmd",
+      "upstream_path": "run.cmd",
+      "repository": "randogelist/CCD-CACHE-RAM-PCIE-GPU",
+      "commit": "59edfd424297730f912c64d6e4f8a63e40c9b35f",
+      "sha": "d865cce30b30378ee6097987e53057012973b0e5"
+    },
+    {
+      "path": "vendor/optical/src/adaptive.c",
+      "upstream_path": "src/adaptive.c",
+      "repository": "randogelist/CCD-CACHE-RAM-PCIE-GPU",
+      "commit": "59edfd424297730f912c64d6e4f8a63e40c9b35f",
+      "sha": "68f22e06bf91a33125c6617ae91d7c4156ce9ed2"
+    },
+    {
+      "path": "vendor/optical/src/adaptive.h",
+      "upstream_path": "src/adaptive.h",
+      "repository": "randogelist/CCD-CACHE-RAM-PCIE-GPU",
+      "commit": "59edfd424297730f912c64d6e4f8a63e40c9b35f",
+      "sha": "a6ac1c0b6f267d8f23958d3207c2d6b85a13c097"
+    },
+    {
+      "path": "vendor/optical/src/ccd_placement.h",
+      "upstream_path": "src/ccd_placement.h",
+      "repository": "randogelist/CCD-CACHE-RAM-PCIE-GPU",
+      "commit": "59edfd424297730f912c64d6e4f8a63e40c9b35f",
+      "sha": "da9e28eb629f8a551419f37b7585b372988dda57"
+    },
+    {
+      "path": "vendor/optical/src/close_stats.c",
+      "upstream_path": "src/close_stats.c",
+      "repository": "randogelist/CCD-CACHE-RAM-PCIE-GPU",
+      "commit": "59edfd424297730f912c64d6e4f8a63e40c9b35f",
+      "sha": "379d3fd5cea8eda94bdbf64d0c29f2b9e417b3d3"
+    },
+    {
+      "path": "vendor/optical/src/close_stats.h",
+      "upstream_path": "src/close_stats.h",
+      "repository": "randogelist/CCD-CACHE-RAM-PCIE-GPU",
+      "commit": "59edfd424297730f912c64d6e4f8a63e40c9b35f",
+      "sha": "2c52e1eac90ee812b61d41c518e2561ae9393090"
+    },
+    {
+      "path": "vendor/optical/src/engine.c",
+      "upstream_path": "src/engine.c",
+      "repository": "randogelist/CCD-CACHE-RAM-PCIE-GPU",
+      "commit": "59edfd424297730f912c64d6e4f8a63e40c9b35f",
+      "sha": "30f1d9c02fbf0e46f29b065585d290f6efb5071e"
+    },
+    {
+      "path": "vendor/optical/src/engine.h",
+      "upstream_path": "src/engine.h",
+      "repository": "randogelist/CCD-CACHE-RAM-PCIE-GPU",
+      "commit": "59edfd424297730f912c64d6e4f8a63e40c9b35f",
+      "sha": "d707f313bd40e832f3df350d9bd3d948fd5759d3"
+    },
+    {
+      "path": "vendor/optical/src/extra_views.c",
+      "upstream_path": "src/extra_views.c",
+      "repository": "randogelist/CCD-CACHE-RAM-PCIE-GPU",
+      "commit": "59edfd424297730f912c64d6e4f8a63e40c9b35f",
+      "sha": "a4d26d2107d9863e21aca99d891cc7815b1ce2b9"
+    },
+    {
+      "path": "vendor/optical/src/extra_views.h",
+      "upstream_path": "src/extra_views.h",
+      "repository": "randogelist/CCD-CACHE-RAM-PCIE-GPU",
+      "commit": "59edfd424297730f912c64d6e4f8a63e40c9b35f",
+      "sha": "7bf591067e83b302521cd471fc0f08af9aa8e7af"
+    },
+    {
+      "path": "vendor/optical/src/fader.c",
+      "upstream_path": "src/fader.c",
+      "repository": "randogelist/CCD-CACHE-RAM-PCIE-GPU",
+      "commit": "59edfd424297730f912c64d6e4f8a63e40c9b35f",
+      "sha": "1793d0331d998048462089086e9969962fbe80b3"
+    },
+    {
+      "path": "vendor/optical/src/fader.h",
+      "upstream_path": "src/fader.h",
+      "repository": "randogelist/CCD-CACHE-RAM-PCIE-GPU",
+      "commit": "59edfd424297730f912c64d6e4f8a63e40c9b35f",
+      "sha": "82abea6c5f28ebba1335c4a6552b12c5f09ff930"
+    },
+    {
+      "path": "vendor/optical/src/gpu/pi4_gpu_copy.c",
+      "upstream_path": "src/gpu/pi4_gpu_copy.c",
+      "repository": "randogelist/CCD-CACHE-RAM-PCIE-GPU",
+      "commit": "59edfd424297730f912c64d6e4f8a63e40c9b35f",
+      "sha": "2c2a5a774e36173381086fa62841fc1ea899fd98"
+    },
+    {
+      "path": "vendor/optical/src/gpu/pi4_gpu_copy.h",
+      "upstream_path": "src/gpu/pi4_gpu_copy.h",
+      "repository": "randogelist/CCD-CACHE-RAM-PCIE-GPU",
+      "commit": "59edfd424297730f912c64d6e4f8a63e40c9b35f",
+      "sha": "02efefda3eeeee0de130bd262c2de7c663655a94"
+    },
+    {
+      "path": "vendor/optical/src/gpu/viewer_graphics.h",
+      "upstream_path": "src/gpu/viewer_graphics.h",
+      "repository": "randogelist/CCD-CACHE-RAM-PCIE-GPU",
+      "commit": "59edfd424297730f912c64d6e4f8a63e40c9b35f",
+      "sha": "09593a8ad178e12b29b5621def47286093375810"
+    },
+    {
+      "path": "vendor/optical/src/loop.c",
+      "upstream_path": "src/loop.c",
+      "repository": "randogelist/CCD-CACHE-RAM-PCIE-GPU",
+      "commit": "59edfd424297730f912c64d6e4f8a63e40c9b35f",
+      "sha": "9712abef1c49058be86b34fd3a4c1747c0f48edf"
+    },
+    {
+      "path": "vendor/optical/src/loop.h",
+      "upstream_path": "src/loop.h",
+      "repository": "randogelist/CCD-CACHE-RAM-PCIE-GPU",
+      "commit": "59edfd424297730f912c64d6e4f8a63e40c9b35f",
+      "sha": "e37be04b8dcb1dfc3862dc3eff3d10e7a4e236d7"
+    },
+    {
+      "path": "vendor/optical/src/main.c",
+      "upstream_path": "src/main.c",
+      "repository": "randogelist/CCD-CACHE-RAM-PCIE-GPU",
+      "commit": "59edfd424297730f912c64d6e4f8a63e40c9b35f",
+      "sha": "9df7f930d48426c12fe9b8a5cc8ceb1c7e5ef8f8"
+    },
+    {
+      "path": "vendor/optical/src/mf08.c",
+      "upstream_path": "src/mf08.c",
+      "repository": "randogelist/CCD-CACHE-RAM-PCIE-GPU",
+      "commit": "59edfd424297730f912c64d6e4f8a63e40c9b35f",
+      "sha": "78ae5a22b56a7511f486968628a8659752cc0b46"
+    },
+    {
+      "path": "vendor/optical/src/mf08.h",
+      "upstream_path": "src/mf08.h",
+      "repository": "randogelist/CCD-CACHE-RAM-PCIE-GPU",
+      "commit": "59edfd424297730f912c64d6e4f8a63e40c9b35f",
+      "sha": "348a447811e167ba5c275f614eb432ab1ed0b2d9"
+    },
+    {
+      "path": "vendor/optical/src/paths.c",
+      "upstream_path": "src/paths.c",
+      "repository": "randogelist/CCD-CACHE-RAM-PCIE-GPU",
+      "commit": "59edfd424297730f912c64d6e4f8a63e40c9b35f",
+      "sha": "f6750d89f15dc3f4004e02dfe1d69459c357eda2"
+    },
+    {
+      "path": "vendor/optical/src/paths.h",
+      "upstream_path": "src/paths.h",
+      "repository": "randogelist/CCD-CACHE-RAM-PCIE-GPU",
+      "commit": "59edfd424297730f912c64d6e4f8a63e40c9b35f",
+      "sha": "df966dc19af63511641c4f4149eef30b62e6e0d1"
+    },
+    {
+      "path": "vendor/optical/src/placement.c",
+      "upstream_path": "src/placement.c",
+      "repository": "randogelist/CCD-CACHE-RAM-PCIE-GPU",
+      "commit": "59edfd424297730f912c64d6e4f8a63e40c9b35f",
+      "sha": "bf372707e5c570406e0ef4872b301efa4227a971"
+    },
+    {
+      "path": "vendor/optical/src/placement.h",
+      "upstream_path": "src/placement.h",
+      "repository": "randogelist/CCD-CACHE-RAM-PCIE-GPU",
+      "commit": "59edfd424297730f912c64d6e4f8a63e40c9b35f",
+      "sha": "33f1541bb61d294b59a3534c567b01ac3dd1955d"
+    },
+    {
+      "path": "vendor/optical/src/presenter.c",
+      "upstream_path": "src/presenter.c",
+      "repository": "randogelist/CCD-CACHE-RAM-PCIE-GPU",
+      "commit": "59edfd424297730f912c64d6e4f8a63e40c9b35f",
+      "sha": "8e095573d69fe4a341bcb4110942b3d1140afe83"
+    },
+    {
+      "path": "vendor/optical/src/presenter.h",
+      "upstream_path": "src/presenter.h",
+      "repository": "randogelist/CCD-CACHE-RAM-PCIE-GPU",
+      "commit": "59edfd424297730f912c64d6e4f8a63e40c9b35f",
+      "sha": "239fd577850e31c695de74c771ebbb7938561eab"
+    },
+    {
+      "path": "vendor/optical/src/probe.c",
+      "upstream_path": "src/probe.c",
+      "repository": "randogelist/CCD-CACHE-RAM-PCIE-GPU",
+      "commit": "59edfd424297730f912c64d6e4f8a63e40c9b35f",
+      "sha": "049c4b9f877184e5d06839abe45c3ac7222e75e8"
+    },
+    {
+      "path": "vendor/optical/src/probe.h",
+      "upstream_path": "src/probe.h",
+      "repository": "randogelist/CCD-CACHE-RAM-PCIE-GPU",
+      "commit": "59edfd424297730f912c64d6e4f8a63e40c9b35f",
+      "sha": "1d9473087b2f763f05c93d1b1470dbf6947c9ead"
+    },
+    {
+      "path": "vendor/optical/src/qft.c",
+      "upstream_path": "src/qft.c",
+      "repository": "randogelist/CCD-CACHE-RAM-PCIE-GPU",
+      "commit": "59edfd424297730f912c64d6e4f8a63e40c9b35f",
+      "sha": "14db4c60bc49f7028f447563603ca14b13434bbe"
+    },
+    {
+      "path": "vendor/optical/src/qft.h",
+      "upstream_path": "src/qft.h",
+      "repository": "randogelist/CCD-CACHE-RAM-PCIE-GPU",
+      "commit": "59edfd424297730f912c64d6e4f8a63e40c9b35f",
+      "sha": "ef77bbe922bc0a2eb53deaed538c6ddf0aa183f2"
+    },
+    {
+      "path": "vendor/optical/src/scout.c",
+      "upstream_path": "src/scout.c",
+      "repository": "randogelist/CCD-CACHE-RAM-PCIE-GPU",
+      "commit": "59edfd424297730f912c64d6e4f8a63e40c9b35f",
+      "sha": "95e6da682f079c9999116c9124a074e70eebc945"
+    },
+    {
+      "path": "vendor/optical/src/scout.h",
+      "upstream_path": "src/scout.h",
+      "repository": "randogelist/CCD-CACHE-RAM-PCIE-GPU",
+      "commit": "59edfd424297730f912c64d6e4f8a63e40c9b35f",
+      "sha": "87453fd6059b553d4a296e6a58b70e47ae2264a8"
+    },
+    {
+      "path": "vendor/optical/src/scout_csv.h",
+      "upstream_path": "src/scout_csv.h",
+      "repository": "randogelist/CCD-CACHE-RAM-PCIE-GPU",
+      "commit": "59edfd424297730f912c64d6e4f8a63e40c9b35f",
+      "sha": "7109a33a45514621bd052e14b109832f0c0dce78"
+    },
+    {
+      "path": "vendor/optical/src/session.h",
+      "upstream_path": "src/session.h",
+      "repository": "randogelist/CCD-CACHE-RAM-PCIE-GPU",
+      "commit": "59edfd424297730f912c64d6e4f8a63e40c9b35f",
+      "sha": "12945768ea47ce77521f6ca85651b71938c222c1"
+    },
+    {
+      "path": "vendor/optical/src/spectrum.h",
+      "upstream_path": "src/spectrum.h",
+      "repository": "randogelist/CCD-CACHE-RAM-PCIE-GPU",
+      "commit": "59edfd424297730f912c64d6e4f8a63e40c9b35f",
+      "sha": "26ff8a2380914a2b8899078998334acb53efb3c4"
+    },
+    {
+      "path": "vendor/optical/src/telemetry.c",
+      "upstream_path": "src/telemetry.c",
+      "repository": "randogelist/CCD-CACHE-RAM-PCIE-GPU",
+      "commit": "59edfd424297730f912c64d6e4f8a63e40c9b35f",
+      "sha": "1e01000484215874114d3326534382c1499303f0"
+    },
+    {
+      "path": "vendor/optical/src/telemetry.h",
+      "upstream_path": "src/telemetry.h",
+      "repository": "randogelist/CCD-CACHE-RAM-PCIE-GPU",
+      "commit": "59edfd424297730f912c64d6e4f8a63e40c9b35f",
+      "sha": "b4510babfea1310979e702b393ecb1c6bf7042d3"
+    },
+    {
+      "path": "vendor/optical/src/trial.h",
+      "upstream_path": "src/trial.h",
+      "repository": "randogelist/CCD-CACHE-RAM-PCIE-GPU",
+      "commit": "59edfd424297730f912c64d6e4f8a63e40c9b35f",
+      "sha": "502b89d0110fb1de4bb242146f02703993c0bd2f"
+    },
+    {
+      "path": "vendor/optical/src/views.h",
+      "upstream_path": "src/views.h",
+      "repository": "randogelist/CCD-CACHE-RAM-PCIE-GPU",
+      "commit": "59edfd424297730f912c64d6e4f8a63e40c9b35f",
+      "sha": "6c931acab429696f7ef192f2aa4f2a31ca1936b4"
+    },
+    {
+      "path": "vendor/optical/src/window.c",
+      "upstream_path": "src/window.c",
+      "repository": "randogelist/CCD-CACHE-RAM-PCIE-GPU",
+      "commit": "59edfd424297730f912c64d6e4f8a63e40c9b35f",
+      "sha": "c857adb977d8f582b8212746c47f3c0941d2cac2"
+    },
+    {
+      "path": "vendor/optical/src/window.h",
+      "upstream_path": "src/window.h",
+      "repository": "randogelist/CCD-CACHE-RAM-PCIE-GPU",
+      "commit": "59edfd424297730f912c64d6e4f8a63e40c9b35f",
+      "sha": "05e7493c1aa26ab4ce1b056677a3bb1d097f2262"
+    },
+    {
+      "path": "vendor/optical/tests/berry_oracle.c",
+      "upstream_path": "tests/berry_oracle.c",
+      "repository": "randogelist/CCD-CACHE-RAM-PCIE-GPU",
+      "commit": "59edfd424297730f912c64d6e4f8a63e40c9b35f",
+      "sha": "dd56fa46167ee38f58f313819e949ee84b782f7f"
+    },
+    {
+      "path": "vendor/optical/tests/engine_integration.c",
+      "upstream_path": "tests/engine_integration.c",
+      "repository": "randogelist/CCD-CACHE-RAM-PCIE-GPU",
+      "commit": "59edfd424297730f912c64d6e4f8a63e40c9b35f",
+      "sha": "a0147ca29b97b9aad66b9be2b288e97e77e87253"
+    },
+    {
+      "path": "vendor/optical/tests/halley_oracle.c",
+      "upstream_path": "tests/halley_oracle.c",
+      "repository": "randogelist/CCD-CACHE-RAM-PCIE-GPU",
+      "commit": "59edfd424297730f912c64d6e4f8a63e40c9b35f",
+      "sha": "4890bff3cbbf1fa4f35a26ca8c07c70b26ed42da"
+    },
+    {
+      "path": "vendor/optical/tests/mf08_oracle.py",
+      "upstream_path": "tests/mf08_oracle.py",
+      "repository": "randogelist/CCD-CACHE-RAM-PCIE-GPU",
+      "commit": "59edfd424297730f912c64d6e4f8a63e40c9b35f",
+      "sha": "575fa13ec97077b282a81479984d006760948332"
+    },
+    {
+      "path": "vendor/optical/tests/observer_oracle.c",
+      "upstream_path": "tests/observer_oracle.c",
+      "repository": "randogelist/CCD-CACHE-RAM-PCIE-GPU",
+      "commit": "59edfd424297730f912c64d6e4f8a63e40c9b35f",
+      "sha": "c8eadb0684e3dae05570a9ec5ef49e0b653d2c24"
+    }
+  ],
+  "excluded": [
+    "dist archives and wheels",
+    "binary images and icons"
+  ]
+}

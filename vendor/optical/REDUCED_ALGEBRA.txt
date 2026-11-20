@@ -1,0 +1,153 @@
+Six observations of one carried QFT state
+B-tier finite renderer algebra
+
+A frame at tick t stores a complex orbit value z and a commutator K per
+stencil site. Advancing the contour changes these values. Reading a frame
+with a different view keeps its orbit, tangent history and clock. The
+displayed color map can then be applied to that view's verified RGB raster.
+
+1. QFT holonomy
+
+Let h be one complex contour substep, g=z-1 and U=conj(g)*z. For the
+engine's fixed q=1/3 and epsilon=sqrt(2/3), the three kick coefficients
+reduce in exact arithmetic to A=2h/3, B=h/2 and C=h. The whole point map is
+
+  F_h(z) = [z*(1-h*U/2)+(2h/3)*g] / [1-h*U].
+
+The implementation retains the archived binary64 evaluation order. The
+real-linear tangent at z has the form v -> p*v+s*conj(v). Composed tangents
+of the same form have coefficients
+  (p2*p1+s2*conj(s1), p2*s1+s2*conj(p1)).
+At the segment boundary the carried commutator updates by K <- K-2i*Im(p)*s.
+Normalize w=K/(1+|K|). For a four-corner oriented cell, let
+  u_ij = 1+conj(w_i)*w_j,    H = product_edges u_ij/|u_ij|.
+The QFT view colors w_SW*H by phase and magnitude. Positive spinor norm
+factors cancel out of the normalized link phase. The code also admits or
+rejects orbit points and links using its original finite thresholds.
+
+2. MF08 Newton basins
+
+The fixed signed MF07 Fourier sums determine C_plus and C_minus; the two
+MF08 mixed-mode matching conditions use L_plus/minus=D/C_plus/minus in
+units g=m=hbar=1. Put S=|L_plus|^2+|L_minus|^2 and solve
+  Wstar^2*(Wstar-4)=S,   Wstar>4.
+The derivative 3Wstar^2-8Wstar is positive above 4, giving one branch root.
+In this calibration Wstar is about 1282.191815057184.
+Set a=4/Wstar, b=1-a and x=W/Wstar. Then
+  P(x) = x^2*(x-a)-b = (x-1)*(x^2+b*x+b).
+  P'(x) = x*(3x-2a).
+  x_next = x-P/P' = [x^2*(2x-a)+b]/[x*(3x-2a)].
+The three normalized roots are 1 and (-b +/- i*sqrt(b*(3+a)))/2.
+The pixel starts at its current QFT z. It gets a root color when the
+normalized residual is at most 1e-10 and root distance at most 1e-8,
+within at most 32 updates. A denominator guard in the bounded branch
+marks derivatives of magnitude <=1e-14 as singular. This portrait uses
+all three mathematical roots; only x=1 supplies the required positive
+normalization. MF08 matches two initial y-current derivative channels.
+
+3. GR cubic escape
+
+Use the one-knob cubic/conjugate viewer's default h=0.100 and a=h/4=1/40.
+Seed v=(50/9)*z from the common orbit, mapping the virgin [-1.8,1.8]^2
+grid to the original [-10,10]^2 viewport. If v=x+i*y then
+  F(v) = v+a*(v^3+conj(v)).
+Evaluating Re and Im factors out x and y:
+  X = x*[1+a+a*x^2-3a*y^2],
+  Y = y*[1-a+3a*x^2-a*y^2].
+Each step uses the old pair for BOTH outputs and shares x^2 and y^2.
+The kernel tests X^2+Y^2>484. For |v|>22, the reverse triangle
+inequality gives |F(v)| >= |v|*(a*|v|^2-1-a) > |v|. White therefore
+identifies escape. Black records survival through 64 kicks. Rejected QFT
+sites are separate. This is the discrete map from the GR profile.
+
+4. PH07 helical interference
+
+Use the conditional PH07 paraxial displacement. For this dimensionless
+display choose the torus wave number k=2*pi, c=1, V=1/2, nu=1/(4*pi^2),
+U=1, beta=1/2 and the optical carrier k0=8*pi. The decay rate is
+alpha=nu*k^2=1 and the detuning is Omega=k*(c-V)=pi. Thus
+  D_x+i*D_y = (1/2)*[1-exp(-(1-i*pi)*t)]/(1-i*pi).
+One completed 4096-unit contour lap is one model time unit. Elapsed contour
+time counts all committed units since reseeding. Its value survives phase
+wraps and view switches. Precompute D_x,D_y,phi=pi*t/4 once per PH07
+render. Subtract D from the current orbit coordinate (x,y) to get X,Y.
+
+On the unit transverse torus choose the equal-amplitude Fourier modes
+(0,0), (2*pi,0) and (0,2*pi). The two moving modes acquire the same
+free propagation phase phi=c*(2*pi)^2*t/(2*k0). Put
+  u=2*pi*X-phi, v=2*pi*Y-phi.
+The displayed intensity has peak value one:
+  I = |1+exp(i*u)+exp(i*v)|^2 / 9.
+Writing d=(u-v)/2, m=(u+v)/2 gives
+  exp(i*u)+exp(i*v) = 2*cos(d)*exp(i*m).
+Consequently the actual pixel kernel uses only TWO real cosines:
+  C=cos(pi*(X-Y)),   H=cos(pi*(X+Y)-phi),
+  I=[1+4*C*(C+H)]/9.
+The interference of three waves includes cross terms; adding their
+individual intensities would give a spatially constant image. The code
+bounds I to [0,1] before quantizing to the nearest 8-bit gray level.
+The signed displacement, periodic phase and QFT sampling coordinate all
+affect the picture. This is the translated paraxial envelope sampled at
+the evolving QFT coordinate. The plane-wave selection, numerical
+parameters and contour-to-model time conversion are viewer choices.
+
+5. MF08 Halley basins
+
+Read the same orbit coordinate z and the same three roots as in section 2.
+Set P=z^2*(z-a)-(1-a), d=P'=z*(3z-2a) and e=P''/2=3z-a.
+Halley's rational iteration reduces to one complex quotient:
+  z_next = z-P*d/(d^2-P*e).
+The display uses the identical three root colors, residual and distance
+gates, brightness law and 32-update cap as the Newton observer. In Halley's
+bounded branch, |d^2-P*e|<=1e-14 marks a guarded singular denominator.
+An initial z=0 is an example of an unresolved fixed point: P'(0)=0 but
+P(0) is nonzero and d^2-P*e is nonzero for the compiled a>0.
+For large excursions use u=1/z, f=1-a*u-(1-a)*u^3, g=3-2a*u,
+k=3-a*u. The identical map is z_next=z*(1-f*g/(g^2-f*k)).
+It evaluates the quotient without forming large powers of z.
+
+As a controlled comparison, preset A at t=0 supplies the same 1,166,400
+starting guesses to both solvers. In the host binary64 run, Newton
+classified 1,166,062 and Halley classified 1,166,400. Among the 1,166,062
+classified by both, 147,146 reached different roots. Mean inner updates on
+this common set were 7.54176 for Newton and 4.36758 for Halley. Each Halley
+step evaluates a second derivative. Wall-clock FPS is reported separately.
+This comparison changes the root finder used by the observer. The underlying
+time evolution and the MF08 positive normalization root are shared.
+
+6. Signed Berry plaquette curvature
+
+The archived commutator/gauge renderer defines the signed curvature
+estimate from the counterclockwise spinor loop around one h-by-h seed cell.
+For h=0.01, visit SW,SE,NE,NW,SW in mathematical coordinates. With the
+bounded chart w=K/(1+|K|), the unit spinor is (1,w)/sqrt(1+|w|^2).
+The four link numerators and their product are
+  s_j = 1+conj(w_j)*w_(j+1),
+  V = product_j s_j.
+The spinor norms and each admitted link magnitude are positive real
+factors, hence cancel inside the argument. The kernel uses
+  B = atan2(Im V,Re V)/h^2.
+This is the principal signed lattice flux per unit seed area at this
+stencil spacing. Spatial samples are h apart in the seed plane even
+when two adjacent screen pixels are closer than h. A reversed loop
+complex-conjugates the product (its phase changes sign modulo 2*pi).
+The original QFT view colors w_SW*H; this one isolates the loop phase.
+
+The four live corners must pass the same normalized-link admission rule
+as the QFT view. B=0 is slate and rejected stencils are dark navy. Amber
+is positive and cyan negative under the Original palette. Brightness uses
+a fixed interpolation weight |B|/(0.01+|B|), so equal B has the same
+color across times. The zero initial commutator gives uniform slate at
+the start of preset A. Step once to see the spatial distribution. This is
+a finite phase/area measurement on the carried field.
+
+Source lineage
+
+The QFT holonomy and Berry formulas are implemented in src/qft.c.
+The MF07 calibration and the MF08 Newton and Halley iterations are in
+src/mf08.c. The GR cubic and PH07 helical readouts are in src/extra_views.c.
+
+Signed Berry lattice observable follows FRAKTALFAKTUR generation Candidate 000,
+commutator_gauge.hpp, finite four-corner curvatureEstimate; the native QFT
+time contour supplies the spinors. The Halley update is a numerical comparison
+on the MF08 normalization polynomial.

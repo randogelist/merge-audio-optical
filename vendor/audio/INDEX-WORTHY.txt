@@ -1,0 +1,8 @@
+2026-11-18  XY400 Trio RateSigma v1  benchmarks/xy400-trio-ratesigma-v1.md
+Native Windows x64: 2,488,067.3 frame pairs/s across four uncapped CPU bursts, 8,388,608 exact uncapped round trips. All 12,800 paced round trips met their deadlines. All 705,600 forward PCM samples compared across modes were identical.
+
+2026-11-20  VXY1 visual input protocol and Audio-Anchor 0.1.0  protocol/VXY1.md
+Package entry points: audio_anchor.visual_to_audio, Renderer and pack_frame. Windows x64 GUI v6 and the installable Python wheel are in dist/.
+
+2026-11-20  Audio-Anchor 0.1.0 native C package  native/audio_anchor.h
+C entry points aa_renderer_render_gray8 and aa_renderer_render share the same renderer for in-memory square images and VXY1 packets. CMake consumers link AudioAnchor::audio_anchor. Standalone source archive and Windows x64 SDK are in dist/.
