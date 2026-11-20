@@ -4,7 +4,9 @@ The six-view optical runner and Audio-Anchor in one Windows application. The sel
 
 ## Run
 
-Download **OpticalAudio-Windows-x64** from a successful [Build and verify optical audio workflow](https://github.com/randogelist/merge-audio-optical/actions/workflows/build.yml). Extract its `OpticalAudio_Windows_x64.zip`, then open **`run.cmd`**. The package contains `OpticalAudio.exe` and the complete pinned source.
+Download **[OpticalAudio_Windows_x64.zip](dist/OpticalAudio_Windows_x64.zip)**, extract it, then open **`run.cmd`**. The package contains `OpticalAudio.exe` and the complete pinned source. No compiler or separate audio DLL is needed to run it. [SHA-256](dist/SHA256.txt) · [Verification record](docs/CI_VERIFICATION.txt)
+
+The published ZIP is the unchanged artifact from [successful external CI run 44659865506](https://github.com/randogelist/merge-audio-optical/actions/runs/44659865506), built from commit `a13b87c6bad321a9c64dde0cb09fdaa251e7e3ac`.
 
 The existing six views, loop controls, Pause, Step, restart, GPU verification and timing output remain available. The default is the original MF08 view at 1080 × 1080. Optical timing rows are written to `%USERPROFILE%\OpticalAudio_Timings.csv`; closing the application prints the original performance summary and additional audio counters.
 

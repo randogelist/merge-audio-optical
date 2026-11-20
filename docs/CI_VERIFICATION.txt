@@ -1,0 +1,56 @@
+OPTICAL AUDIO v0.1.0 -- EXTERNAL VERIFICATION
+Date: 2026-11-20
+
+Validated source commit:
+a13b87c6bad321a9c64dde0cb09fdaa251e7e3ac
+Run:
+https://github.com/randogelist/merge-audio-optical/actions/runs/44659865506
+Result: SUCCESS
+
+Linux job: 136035163997 -- SUCCESS -- 7/7 tests.
+Windows x64 job: 136035164296 -- SUCCESS -- 7/7 tests.
+Windows compiler: Zig 0.14.1, x86_64-windows-gnu, Release C11.
+
+Tests on both platforms:
+  frame_map_test
+  presenter_bridge_test
+  audio_reference_test
+  berry_oracle
+  halley_oracle
+  observer_oracle
+  upstream_integrity
+
+Actual Windows executable startup:
+  OpticalAudio.exe --audio-off --help
+  Exit 0; OPTICAL_AUDIO_SUMMARY STATE=OFF.
+  No optical hardware admission or audio device opened for this check.
+
+Source preservation:
+  UPSTREAM_INTEGRITY=PASS FILES=120 BYTE_IDENTICAL=yes
+  PACKAGED_UPSTREAM_INTEGRITY=PASS FILES=120
+  The downloaded final ZIP was independently inspected as data and each of
+  its 120 vendored files again matched the original Git blob hash.
+
+Published archive:
+  dist/OpticalAudio_Windows_x64.zip
+  Size: 475370 bytes
+  SHA256: 381df4a96756abe28d054698e5f7a1fb18a394af5f23e821d665f9c9fc223c7d
+Contained OpticalAudio.exe:
+  SHA256: 3cb90305a55dbb7821e31a68ff7f296b2b896087411d4d8fa04a7a1eb9fecb5c
+Original Actions artifact:
+  ID: 14595870046
+  Name: OpticalAudio-Windows-x64
+  Outer artifact SHA256: 37ed35c2aaf35e7a1c3759ab832f7376819af8994de50b854cd5f78d03b0806a
+
+The distribution ZIP is byte-for-byte the inner ZIP produced by this run.
+The publication commit after the validated source commit adds only this
+distribution and documentation. Implementation and tests remain identical.
+
+Unverified on target hardware:
+  Full optical startup with the specified CPU topology and discrete D3D12 GPU.
+  Audible output through an actual Windows device.
+  Combined optical FPS, audio-device latency and physical audiovisual timing.
+
+No local compiler, engine, runtime test, Lean, Lake or kernel execution was
+used. Hosted CI results are software evidence, not native hardware measurements
+or a formal mathematical proof endpoint.

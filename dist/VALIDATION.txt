@@ -1,0 +1,16 @@
+OpticalAudio Windows x64 v0.1.0
+
+Extract OpticalAudio_Windows_x64.zip and open run.cmd.
+The archive includes the executable and both unchanged source snapshots.
+
+External CI SUCCESS:
+https://github.com/randogelist/merge-audio-optical/actions/runs/44659865506
+Source commit: a13b87c6bad321a9c64dde0cb09fdaa251e7e3ac
+Windows executable build and non-device startup: PASS.
+Linux tests: 7/7 PASS. Windows tests: 7/7 PASS.
+Build-tree and final-ZIP preservation: 120/120 pinned original files PASS.
+
+Hardware requirements remain those of the optical engine: Windows x64,
+the specified LP16--31 / 32 MiB L3 topology and a discrete Direct3D12 GPU.
+Audible playback additionally needs a default Windows stereo output device.
+Actual playback, combined FPS and physical latency require a native run.
