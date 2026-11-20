@@ -16,21 +16,15 @@ Audio changes are applied at audio-block boundaries. Muting silences the output 
 
 ## Run
 
-The v0.2.1 launcher correction is prepared for external Windows verification.
-It gives each default run a separate timing file and preserves an explicit
-`--csv` choice. The older bundle below uses a fixed timing filename; if that
-file is locked or unwritable, choose a fresh file with `--csv` until the
-updated bundle is published.
-
-Download **[OpticalAudio_Unified_UI_Windows_x64.zip](dist/OpticalAudio_Unified_UI_Windows_x64.zip)**, extract it, then open **`run.cmd`**. The package contains `OpticalAudio.exe`, the complete pinned source, actual Windows UI screenshots and a generated build record. No compiler or separate audio DLL is needed to run it. [SHA-256](dist/OpticalAudio_Unified_UI_SHA256.txt) · [Verification record](docs/CI_VERIFICATION.txt)
+Download **[OpticalAudio_Unified_UI_v0_2_1_Windows_x64.zip](dist/OpticalAudio_Unified_UI_v0_2_1_Windows_x64.zip)**, extract it, then open **`run.cmd`**. The package contains `OpticalAudio.exe`, the complete pinned source, actual Windows UI screenshots and a generated build record. No compiler or separate audio DLL is needed to run it. [SHA-256](dist/OpticalAudio_Unified_UI_v0_2_1_SHA256.txt) · [Verification record](docs/CI_VERIFICATION.txt)
 
 After saving the ZIP in Downloads, this one command extracts and starts it from Windows Command Prompt:
 
 ```cmd
-mkdir "%TEMP%\OpticalAudioUnifiedUI" 2>nul & tar.exe -xf "%USERPROFILE%\Downloads\OpticalAudio_Unified_UI_Windows_x64.zip" -C "%TEMP%\OpticalAudioUnifiedUI" && call "%TEMP%\OpticalAudioUnifiedUI\run.cmd"
+mkdir "%TEMP%\OpticalAudioUnifiedUI_v021" 2>nul & tar.exe -xf "%USERPROFILE%\Downloads\OpticalAudio_Unified_UI_v0_2_1_Windows_x64.zip" -C "%TEMP%\OpticalAudioUnifiedUI_v021" && call "%TEMP%\OpticalAudioUnifiedUI_v021\run.cmd"
 ```
 
-The published ZIP is the unchanged artifact from [successful external CI run 44662060524](https://github.com/randogelist/merge-audio-optical/actions/runs/44662060524), built from commit `c3b11f59ad2ae562ba06590587bdcaecfd6984b3`. All eight tests passed on Linux and Windows. The actual Windows UI check exercised 33 sound settings, nine operator slots, mute, keyboard navigation and original optical buttons, then captured all three pages. These captures were visually reviewed for layout.
+The published ZIP is the unchanged artifact from [successful external CI run 44663632828](https://github.com/randogelist/merge-audio-optical/actions/runs/44663632828), built from commit `7c400b76877e4e75cc80763d5922787886cc6d12`. All eight tests passed on Linux and Windows. Ten additional Windows launcher checks reproduced the old sharing-lock failure and verified recovery, unique log paths, explicit CSV handling, fallback and argument/exit-code preservation. The actual Windows UI check exercised 33 sound settings, nine operator slots, mute, keyboard navigation and original optical buttons, then captured all three pages. These captures were visually reviewed for layout.
 
 The ZIP's `docs/BUILD_EVIDENCE.txt` records its completed Windows verification. Its source-state documents describe the candidate at the moment CI began; the generated build record supplies the subsequent results. The published executable and source are the exact CI outputs.
 
@@ -40,7 +34,7 @@ Actual Windows capture of the Sound page. The diagnostic canvas is explicitly la
 
 ![Merged Sound controls and persistent optical canvas](docs/ui-preview/sound.png)
 
-The existing six views, loop controls, Pause, Step, restart, GPU verification and timing output remain available. The default is the original MF08 view at 1080 × 1080. The corrected launcher writes timing rows to a newly reserved directory under `%LOCALAPPDATA%\OpticalAudio\Timings`, falling back to `%TEMP%\OpticalAudio\Timings` if needed. It prints the chosen `TIMING_CSV` path and preserves an explicit `--csv` argument. Closing the application prints the original performance summary and additional audio counters.
+The existing six views, loop controls, Pause, Step, restart, GPU verification and timing output remain available. The default is the original MF08 view at 1080 × 1080. The corrected launcher writes timing rows to a newly reserved directory under `%LOCALAPPDATA%\OpticalAudio\Timings`, falling back to `%TEMP%\OpticalAudio\Timings` if needed. The launcher prints its automatically selected `TIMING_CSV` path; an explicit `--csv` argument is preserved. Closing the application prints the original performance summary and additional audio counters.
 
 ### Timing-file startup failure
 

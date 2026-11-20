@@ -1,0 +1,86 @@
+LAUNCHER_CHECK_PLATFORM=external-native-Windows ORIGINAL_APPEND_HELPER=yes ENGINES_OPENED=0
+LAUNCHER_SUBPROCESS=locked_legacy_reproduction EXIT=23
+LAUNCHER_PROBE_MODE=normal
+LAUNCHER_PROBE_CSV_COUNT=1
+LAUNCHER_PROBE_CSV=C:\Users\runneradmin\AppData\Local\Temp\OpticalAudio launcher regression 6888039128614f2a9953aa70b1c61871\profile with spaces\OpticalAudio_Timings.csv
+STDERR: LAUNCHER_PROBE_CSV_OPEN=FAIL ERRNO=13 DETAIL=Permission denied
+LAUNCHER_CASE=PASS NAME=locked_legacy_reproduction
+LAUNCHER_SUBPROCESS=first_default_with_legacy_locked EXIT=0
+TIMING_CSV="C:\Users\runneradmin\AppData\Local\Temp\OpticalAudio launcher regression 6888039128614f2a9953aa70b1c61871\local application data\OpticalAudio\Timings\run_20006_18525\timings.csv"
+LAUNCHER_PROBE_MODE=normal
+LAUNCHER_PROBE_CSV_COUNT=1
+LAUNCHER_PROBE_CSV=C:\Users\runneradmin\AppData\Local\Temp\OpticalAudio launcher regression 6888039128614f2a9953aa70b1c61871\local application data\OpticalAudio\Timings\run_20006_18525\timings.csv
+LAUNCHER_PROBE_CSV_OPEN=PASS
+LAUNCHER_PROBE_EXIT=0
+Optical-audio runner exit code: 0
+Press any key to continue . . . 
+LAUNCHER_CASE=PASS NAME=first_default_with_legacy_locked
+LAUNCHER_SUBPROCESS=second_unique_default_with_legacy_locked EXIT=0
+TIMING_CSV="C:\Users\runneradmin\AppData\Local\Temp\OpticalAudio launcher regression 6888039128614f2a9953aa70b1c61871\local application data\OpticalAudio\Timings\run_5158_20778\timings.csv"
+LAUNCHER_PROBE_MODE=normal
+LAUNCHER_PROBE_CSV_COUNT=1
+LAUNCHER_PROBE_CSV=C:\Users\runneradmin\AppData\Local\Temp\OpticalAudio launcher regression 6888039128614f2a9953aa70b1c61871\local application data\OpticalAudio\Timings\run_5158_20778\timings.csv
+LAUNCHER_PROBE_CSV_OPEN=PASS
+LAUNCHER_PROBE_EXIT=0
+Optical-audio runner exit code: 0
+Press any key to continue . . . 
+LAUNCHER_CASE=PASS NAME=second_unique_default_with_legacy_locked
+LAUNCHER_SUBPROCESS=explicit_csv_preserved EXIT=0
+LAUNCHER_PROBE_MODE=normal
+LAUNCHER_PROBE_CSV_COUNT=1
+LAUNCHER_PROBE_CSV=C:\Users\runneradmin\AppData\Local\Temp\OpticalAudio launcher regression 6888039128614f2a9953aa70b1c61871\explicit timing file.csv
+LAUNCHER_PROBE_CSV_OPEN=PASS
+LAUNCHER_PROBE_EXIT=0
+Optical-audio runner exit code: 0
+Press any key to continue . . . 
+LAUNCHER_CASE=PASS NAME=explicit_csv_preserved
+LAUNCHER_SUBPROCESS=locked_explicit_csv_failure_preserved EXIT=23
+LAUNCHER_PROBE_MODE=normal
+LAUNCHER_PROBE_CSV_COUNT=1
+LAUNCHER_PROBE_CSV=C:\Users\runneradmin\AppData\Local\Temp\OpticalAudio launcher regression 6888039128614f2a9953aa70b1c61871\explicit timing file.csv
+Optical-audio runner exit code: 23
+Press any key to continue . . . 
+STDERR: LAUNCHER_PROBE_CSV_OPEN=FAIL ERRNO=13 DETAIL=Permission denied
+LAUNCHER_CASE=PASS NAME=locked_explicit_csv_failure_preserved
+LAUNCHER_SUBPROCESS=temp_fallback EXIT=0
+TIMING_CSV="C:\Users\runneradmin\AppData\Local\Temp\OpticalAudio launcher regression 6888039128614f2a9953aa70b1c61871\temporary files\OpticalAudio\Timings\run_27929_13764\timings.csv"
+LAUNCHER_PROBE_MODE=normal
+LAUNCHER_PROBE_CSV_COUNT=1
+LAUNCHER_PROBE_CSV=C:\Users\runneradmin\AppData\Local\Temp\OpticalAudio launcher regression 6888039128614f2a9953aa70b1c61871\temporary files\OpticalAudio\Timings\run_27929_13764\timings.csv
+LAUNCHER_PROBE_CSV_OPEN=PASS
+LAUNCHER_PROBE_EXIT=0
+Optical-audio runner exit code: 0
+Press any key to continue . . . 
+LAUNCHER_CASE=PASS NAME=temp_fallback
+LAUNCHER_SUBPROCESS=help_passthrough EXIT=0
+LAUNCHER_PROBE_MODE=help
+Optical-audio runner exit code: 0
+Press any key to continue . . . 
+LAUNCHER_CASE=PASS NAME=help_passthrough
+LAUNCHER_SUBPROCESS=ui_check_passthrough EXIT=0
+LAUNCHER_PROBE_MODE=ui-check
+LAUNCHER_PROBE_UI_DIRECTORY=C:\Users\runneradmin\AppData\Local\Temp\OpticalAudio launcher regression 6888039128614f2a9953aa70b1c61871\preview directory with spaces
+Optical-audio runner exit code: 0
+Press any key to continue . . . 
+LAUNCHER_CASE=PASS NAME=ui_check_passthrough
+LAUNCHER_SUBPROCESS=scout_first_argument EXIT=0
+TIMING_CSV="C:\Users\runneradmin\AppData\Local\Temp\OpticalAudio launcher regression 6888039128614f2a9953aa70b1c61871\local application data\OpticalAudio\Timings\run_2544_23897\timings.csv"
+LAUNCHER_PROBE_MODE=scout
+LAUNCHER_PROBE_CSV_COUNT=1
+LAUNCHER_PROBE_CSV=C:\Users\runneradmin\AppData\Local\Temp\OpticalAudio launcher regression 6888039128614f2a9953aa70b1c61871\local application data\OpticalAudio\Timings\run_2544_23897\timings.csv
+LAUNCHER_PROBE_CSV_OPEN=PASS
+LAUNCHER_PROBE_EXIT=0
+Optical-audio runner exit code: 0
+Press any key to continue . . . 
+LAUNCHER_CASE=PASS NAME=scout_first_argument
+LAUNCHER_SUBPROCESS=subprocess_exit_status EXIT=37
+TIMING_CSV="C:\Users\runneradmin\AppData\Local\Temp\OpticalAudio launcher regression 6888039128614f2a9953aa70b1c61871\local application data\OpticalAudio\Timings\run_16988_11338\timings.csv"
+LAUNCHER_PROBE_MODE=normal
+LAUNCHER_PROBE_CSV_COUNT=1
+LAUNCHER_PROBE_CSV=C:\Users\runneradmin\AppData\Local\Temp\OpticalAudio launcher regression 6888039128614f2a9953aa70b1c61871\local application data\OpticalAudio\Timings\run_16988_11338\timings.csv
+LAUNCHER_PROBE_CSV_OPEN=PASS
+LAUNCHER_PROBE_EXIT=37
+Optical-audio runner exit code: 37
+Press any key to continue . . . 
+LAUNCHER_CASE=PASS NAME=subprocess_exit_status
+LAUNCHER_CHECK=PASS CASES=10

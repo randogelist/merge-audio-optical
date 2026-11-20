@@ -1,0 +1,14 @@
+Optical Audio unified interface v0.2.1 -- corrected timing-file launcher
+Source: 7c400b76877e4e75cc80763d5922787886cc6d12
+External CI: https://github.com/randogelist/merge-audio-optical/actions/runs/44663632828
+
+Windows compilation and 8/8 tests on both Linux and Windows passed.
+LAUNCHER_CHECK=PASS CASES=10: original locked CSV failure reproduced;
+fresh default logs succeed, unique paths and explicit choices are preserved,
+TEMP fallback works, arguments and subprocess exit status are preserved.
+The helper invokes the unchanged native Windows CSV-opening code.
+Actual merged UI and help checks passed. All 120 pinned engine files match
+inside the ZIP. Application src/ and vendor/ code remain unchanged.
+
+This ZIP is the exact external CI artifact. Full target-machine rendering,
+audible playback, combined FPS and physical audio/video timing remain open.

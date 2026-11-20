@@ -6,48 +6,48 @@
 	skipped="0"
 	hostname="runnervm9zap3"
 	time="1"
-	timestamp="2026-11-20T02:39:56"
+	timestamp="2026-11-20T02:53:37"
 	>
-	<testcase name="frame_map_test" classname="frame_map_test" time="0.205596" status="run">
+	<testcase name="frame_map_test" classname="frame_map_test" time="0.20643" status="run">
 		<properties/>
 		<system-out>FRAME_MAP_AUDIO_EQUIVALENCE=PASS BLOCKS=66 PCM_SAMPLES=15840
 FRAME_MAP_TEST=PASS
 </system-out>
 	</testcase>
-	<testcase name="presenter_bridge_test" classname="presenter_bridge_test" time="0.0077457" status="run">
+	<testcase name="presenter_bridge_test" classname="presenter_bridge_test" time="0.0077153" status="run">
 		<properties/>
 		<system-out>PRESENTER_BRIDGE_TEST=PASS
 </system-out>
 	</testcase>
-	<testcase name="audio_controls_test" classname="audio_controls_test" time="0.241585" status="run">
+	<testcase name="audio_controls_test" classname="audio_controls_test" time="0.259242" status="run">
 		<properties/>
 		<system-out>AUDIO_SETTINGS_REFERENCE=PASS CONTROLS=33 BLOCKS=198
 AUDIO_OPERATOR_REFERENCE=PASS BANKS=10 BINARY_BLOCKS=120 MAX_DEPTH=3 MAX_GAIN=8
 AUDIO_CONTROLS=PASS DEFAULT_PCM_EXACT=yes MUTE_HISTORY=preserved INVALID_ATOMIC=yes
 </system-out>
 	</testcase>
-	<testcase name="audio_reference_test" classname="audio_reference_test" time="0.133883" status="run">
+	<testcase name="audio_reference_test" classname="audio_reference_test" time="0.145884" status="run">
 		<properties/>
 		<system-out>PASS 256 blocks, 61440 PCM samples per input API matched the v6 differential oracle.
 </system-out>
 	</testcase>
-	<testcase name="berry_oracle" classname="berry_oracle" time="0.0131791" status="run">
+	<testcase name="berry_oracle" classname="berry_oracle" time="0.0132182" status="run">
 		<properties/>
 		<system-out>BERRY_ORACLE=PASS GAUGE_REPHASED_CELLS=10000 MAX_PHASE_ERROR_RAD=1.819e-15
 </system-out>
 	</testcase>
-	<testcase name="halley_oracle" classname="halley_oracle" time="0.0126151" status="run">
+	<testcase name="halley_oracle" classname="halley_oracle" time="0.0119975" status="run">
 		<properties/>
 		<system-out>HALLEY_ORACLE=PASS BASIN_AND_ITERATION_COUNTS=9953 CRITICAL_POLE_AND_EXTREME=PASS
 </system-out>
 	</testcase>
-	<testcase name="observer_oracle" classname="observer_oracle" time="0.355859" status="run">
+	<testcase name="observer_oracle" classname="observer_oracle" time="0.379818" status="run">
 		<properties/>
 		<system-out>GR_ORACLE=PASS PIXELS=1166400 SURVIVED=273476 PACKED_MASK=b8dbdda44f02d925
 PH07_ORACLE=PASS PHASOR_PIXELS=6000 CLOCK_CASES=12
 </system-out>
 	</testcase>
-	<testcase name="upstream_integrity" classname="upstream_integrity" time="0.122309" status="run">
+	<testcase name="upstream_integrity" classname="upstream_integrity" time="0.144324" status="run">
 		<properties/>
 		<system-out>UPSTREAM_INTEGRITY=PASS FILES=120 BYTE_IDENTICAL=yes
 ENGINE=randogelist/Audio_Engine COMMIT=cfefe233bc41c207857f121ff17e72239c54434d FILES=70

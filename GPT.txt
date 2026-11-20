@@ -3,7 +3,7 @@ BRANCH = main
 PROJECT_GOAL = UNRESOLVED
 LOCAL_TARGET = Repair the merged application's timing-file startup failure without changing either engine's logic; preserve the unified interface and deliver an updated one-ZIP runner.
 SCOPE = Computational integration requested on 2026-11-20.
-STATE = Unified interface v0.2.0 is the verified software baseline. Launcher correction v0.2.1 prepared; external Windows regression pending. User's native CPU placement passed, then startup stopped at the fixed timing CSV open/lock.
+STATE = Unified interface v0.2.1 and corrected launcher externally verified; 8/8 tests on Linux and Windows plus 10 Windows launcher cases passed; updated one-ZIP runner published. User's native CPU placement passed; full target-machine execution beyond CSV initialization remains to be observed.
 
 PINNED_AUDIO = cfefe233bc41c207857f121ff17e72239c54434d
 PINNED_OPTICAL = 59edfd424297730f912c64d6e4f8a63e40c9b35f
@@ -15,17 +15,17 @@ Current sound profile is stateful sonification. The separate reversible binary c
 LAUNCHER_CORRECTION = Reserve a new writable timing directory per default run under LOCALAPPDATA, with TEMP fallback; preserve explicit --csv and diagnostic arguments, original argument order and process exit status. Existing logs are not deleted or reused.
 USER_REPORTED_NATIVE = PLACEMENT=PASS GROUP=0 PROCESS_MASK=0xffff0000 L3_BYTES=33554432 PHYSICAL_PAIRS=8; GUI affinity confirmed at LP31. Timing CSV open/lock then failed with Permission denied. Zero presented snapshots and queued PCM blocks; GPU rendering and audible playback not established by this log.
 
-VALIDATED_SOURCE_COMMIT = c3b11f59ad2ae562ba06590587bdcaecfd6984b3
-EXTERNAL_CI = https://github.com/randogelist/merge-audio-optical/actions/runs/44662060524
-EXTERNAL_CI_RESULT = SUCCESS; Windows executable compiled; 8/8 Linux and 8/8 Windows checks; all 120 upstream files match their pinned Git blob hashes in both the build tree and final ZIP. Actual executable --audio-off --help startup passed.
+VALIDATED_SOURCE_COMMIT = 7c400b76877e4e75cc80763d5922787886cc6d12
+EXTERNAL_CI = https://github.com/randogelist/merge-audio-optical/actions/runs/44663632828
+EXTERNAL_CI_RESULT = SUCCESS; Windows executable compiled; 8/8 Linux and 8/8 Windows checks; 10 launcher regressions passed using the unchanged native CSV opener, including old lock reproduction and fresh-path recovery. All 120 upstream files match in the build tree and final ZIP; help and actual UI checks passed.
 UI_EVIDENCE = --ui-check passed: 33 sound controls, 9 layer slots, 42 edit groups, mute, keyboard navigation and original optical buttons; 3 distinct 981x728 Windows captures; no engine or playback device opened. Captures visually inspected for fit, readability and preserved canvas.
 AUDIO_EVIDENCE = Default PCM and history exact against original native renderer; all 33 settings compared through 198 blocks; all 10 operators through 120 binary-reference blocks; mute history and invalid-input atomicity preserved.
-PACKAGE = dist/OpticalAudio_Unified_UI_Windows_x64.zip
-PACKAGE_SHA256 = f18287240d114291e5e8bd7ed0475c279af04f684b4203ad33ebade93bbc1bf0
+PACKAGE = dist/OpticalAudio_Unified_UI_v0_2_1_Windows_x64.zip
+PACKAGE_SHA256 = 5fc6d6ff18ea5744f44505cb93280f3b095f8adfb0e9f3c5d16b5a963d488a29
 PACKAGE_ORIGIN = Unchanged Windows CI artifact for the validated source commit. The subsequent publication commit changes only documentation and distribution files; no implementation or tests change.
 PACKAGING_CORRECTION = The workflow restores exact locked bytes after git archive line-ending conversion and checks all originals inside the ZIP before upload.
 VALIDATION = No local compiler, engine, runtime test, Lean, Lake or kernel execution. Full native Windows hardware/audio run remains unverified.
-OPEN = External launcher regression and updated package; native full startup after CSV correction, audible playback, combined FPS and physical audio/video latency.
-NEXT_SCOPED_ENDPOINT = Verify and publish the launcher correction, then collect the user's native run beyond CSV initialization. This is a scoped continuation, not a replacement project goal.
+OPEN = User's native full startup after CSV correction, audible playback, combined FPS and physical audio/video latency.
+NEXT_SCOPED_ENDPOINT = Collect the user's native run beyond CSV initialization and inspect actual rendering, playback and timing. This is a scoped continuation, not a replacement project goal.
 
 COMMAND_STATE = No parse collection active. No prior project goal is replaced by this local implementation target.

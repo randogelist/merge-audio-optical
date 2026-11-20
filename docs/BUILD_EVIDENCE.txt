@@ -1,11 +1,12 @@
-OPTICAL AUDIO UNIFIED UI - EXTERNAL BUILD EVIDENCE
-COMMIT=c3b11f59ad2ae562ba06590587bdcaecfd6984b3
-RUN_URL=https://github.com/randogelist/merge-audio-optical/actions/runs/44662060524
+OPTICAL AUDIO UNIFIED UI v0.2.1 - EXTERNAL BUILD EVIDENCE
+COMMIT=7c400b76877e4e75cc80763d5922787886cc6d12
+RUN_URL=https://github.com/randogelist/merge-audio-optical/actions/runs/44663632828
 PLATFORM=windows-2022; COMPILER=Zig 0.14.1 x86_64-windows-gnu
 WINDOWS_CTEST=PASS TESTS=8 FAILURES=0 SKIPPED=0
 ENTRYPOINT_SMOKE=PASS
 OPTICAL_AUDIO_SUMMARY STATE=OFF PRESENTED_SNAPSHOTS=0 FRESH_BLOCKS=0 HELD_BLOCKS=0 DROPPED_INPUTS=0 INPUTS_LEFT_AT_CLOSE=0 PCM_BLOCKS_QUEUED=0 PCM_SECONDS_QUEUED=0.000000 MAX_INPUT_AGE_MS=0.000000 ALL_BUFFERS_RETURNED_EVENTS=0
 UI_CHECK=PASS SOUND_CONTROLS=33 LAYER_SLOTS=9 EDIT_GROUPS=42 CAPTURES=3 DEVICES_OPENED=0
+LAUNCHER_CHECK=PASS CASES=10
 UI_SCREENSHOTS=PASS; three distinct PNGs in docs/ui-preview; automated size/color-content checks passed
 UPSTREAM_SOURCE=120 files checked against upstream-lock.json; packaged bytes are a required archive gate
 LIMITS=Full optical startup on the required CPU/GPU topology and audible playback on a Windows audio device are unverified by hosted CI.

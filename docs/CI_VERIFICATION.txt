@@ -1,14 +1,14 @@
-OPTICAL AUDIO v0.2.0 -- UNIFIED INTERFACE EXTERNAL VERIFICATION
+OPTICAL AUDIO v0.2.1 -- TIMING-FILE STARTUP REPAIR EXTERNAL VERIFICATION
 Date: 2026-11-20
 
 Validated source commit:
-c3b11f59ad2ae562ba06590587bdcaecfd6984b3
+7c400b76877e4e75cc80763d5922787886cc6d12
 Run:
-https://github.com/randogelist/merge-audio-optical/actions/runs/44662060524
+https://github.com/randogelist/merge-audio-optical/actions/runs/44663632828
 Result: SUCCESS
 
-Linux job: 136042398297 -- SUCCESS -- 8/8 tests.
-Windows x64 job: 136042397842 -- SUCCESS -- 8/8 tests.
+Linux job: 136047551474 -- SUCCESS -- 8/8 tests.
+Windows x64 job: 136047550909 -- SUCCESS -- 8/8 tests.
 Windows compiler: Zig 0.14.1, x86_64-windows-gnu, Release C11.
 
 Tests on both platforms:
@@ -35,6 +35,25 @@ Actual Windows executable startup:
   OpticalAudio.exe --audio-off --help
   Exit 0; OPTICAL_AUDIO_SUMMARY STATE=OFF.
 
+Launcher regression on external native Windows:
+  LAUNCHER_CHECK=PASS CASES=10
+  Original vendor/optical/src/paths.c supplies UTF-8 argument conversion
+  and the real _wfsopen(..., "a+b", _SH_DENYWR) CSV-opening behavior.
+  A copied real run.cmd invokes the test probe in an isolated fixture.
+  The old locked CSV reproduces ERRNO=13, Permission denied, exit 23.
+  Two default launches succeed while the old file stays locked and receive
+  distinct writable files. Existing log contents remain unchanged.
+  Explicit CSV selection, its sharing-lock failure, TEMP fallback, paths
+  with spaces, help/UI-check passthrough, scout ordering and exit 37 all pass.
+  No engine, GPU, UI or audio device is opened by this launcher probe.
+  Full captured report: docs/LAUNCHER_CHECK.txt.
+
+Change scope:
+  run.cmd selects separate writable timing files for default invocations.
+  All application src/ files and all vendored engine files remain unchanged
+  from publication d51a88cfade99823d9678616432b8a8edc443416.
+  This version adds launcher tests and build/package metadata only.
+
 Actual merged Windows interface:
   OpticalAudio.exe --ui-check <capture-directory>
   Exit 0.
@@ -57,25 +76,31 @@ Source preservation:
   No previous dist/ archives are nested in the package.
 
 Published archive:
-  dist/OpticalAudio_Unified_UI_Windows_x64.zip
-  Size: 641707 bytes
-  SHA256: f18287240d114291e5e8bd7ed0475c279af04f684b4203ad33ebade93bbc1bf0
+  dist/OpticalAudio_Unified_UI_v0_2_1_Windows_x64.zip
+  Size: 651431 bytes
+  SHA256: 5fc6d6ff18ea5744f44505cb93280f3b095f8adfb0e9f3c5d16b5a963d488a29
 Contained OpticalAudio.exe:
-  SHA256: 5b46436c64e592e3e1282e30ef82a20e4f849b31eba4d2c83ea02d3babe97124
+  SHA256: 98a707e3c85176c10df5e3c92072a05403a0d3d3f1b560e93ac669b847f2ea06
 Original Actions artifact:
-  ID: 14596217667
-  Name: OpticalAudio-Unified-UI-Windows-x64
-  Outer artifact SHA256: 31d8fdffe79256bf3814e64eee00e4000dc3d911cba78c439bf59c763ad5bb13
+  ID: 14597480580
+  Name: OpticalAudio-Unified-UI-v0.2.1-Windows-x64
+  Outer artifact SHA256: 7db228a14acec4f590a3585d7f45fc8f445c9b0018ce2581c12c55bf7274053a
 Original preview artifact:
-  ID: 14596222623
-  Outer artifact SHA256: ef23cab9cf210a281c1c2816277cda65fc17345c471a2819660c8bd06eea37c9
+  ID: 14596184818
+  Outer artifact SHA256: 9bd41e715f81be64d63b9ff560e1c593fdb9d6dd75618ffbd00dbd22147d5d3e
 
 The distribution ZIP is byte-for-byte the inner ZIP produced by this run.
-It includes docs/BUILD_EVIDENCE.txt, docs/BUILD_CTEST.xml and three actual UI
-captures. Source-state documents in that immutable artifact describe the
+It includes docs/BUILD_EVIDENCE.txt, docs/BUILD_CTEST.xml,
+docs/LAUNCHER_CHECK.txt and three actual UI captures. Source-state documents in that immutable artifact describe the
 candidate before CI; its generated BUILD_EVIDENCE records the later result.
 The publication commit after the validated source commit changes only
 documentation and distribution files. Implementation and tests stay identical.
+
+User-reported native evidence:
+  Required CPU placement passed: group 0, mask 0xffff0000, 32 MiB L3,
+  eight physical pairs and GUI affinity at LP31.
+  That v0.2.0 run then stopped at the old CSV open/lock; zero presented
+  frames and queued PCM blocks. No later hardware result is inferred.
 
 Unverified on target hardware:
   Full optical startup with the specified CPU topology and discrete D3D12 GPU.
