@@ -40,8 +40,6 @@ jobs:
     defaults:
       run:
         shell: pwsh
-    env:
-      ZIG_GLOBAL_CACHE_DIR: ${{ runner.temp }}/zig-cache
     steps:
       - name: Preserve upstream file bytes at checkout
         run: git config --global core.autocrlf false
@@ -68,6 +66,7 @@ jobs:
       - name: Configure and compile Windows runner and tests
         run: |
           $PSNativeCommandUseErrorActionPreference = $true
+          $env:ZIG_GLOBAL_CACHE_DIR = "$env:RUNNER_TEMP/zig-cache"
           python -m pip install ninja==1.11.1.1
           $zig = "$env:RUNNER_TEMP/zig-x86_64-windows-0.14.1/zig.exe"
           cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON "-DOA_ZIG_EXECUTABLE=$zig"
