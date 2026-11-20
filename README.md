@@ -61,5 +61,7 @@ External CI builds the full Windows executable and runs device-independent tests
 - Presentation gating, retries, replacement, ownership, resets and pass-through behavior using a mock presenter.
 - The upstream audio differential reference and optical Berry, Halley and observer oracles.
 - Every vendored file checked against its pinned original hash.
+- The actual Windows executable launched with `--audio-off --help`, without opening hardware.
+- Every pinned original checked again inside the final downloadable ZIP.
 
 Full optical startup, audible playback, combined FPS and physical audio/video latency require a native Windows run on the specified hardware. Hosted CI does not provide that hardware validation. See [the integration contract](docs/INTEGRATION.txt) and [project state](GPT.txt).

@@ -20,7 +20,9 @@ ACCEPTED_PRESENTATION_GATE
 
 EXTERNAL_BUILD_AND_ORACLES
   Workflow: .github/workflows/build.yml
-  Status: pending first integrated execution; see GPT.txt for subsequent evidence.
+  Status: Windows executable built; 7/7 checks passed on each Linux/Windows job
+  in run 44659411138 for code commit 3e98ca9a1ba5bb3354657984822979d9033d380c.
+  Corrected final-ZIP preservation and executable-help checks are queued next.
 
 NATIVE_HARDWARE_ENDPOINT
   Strict optical CPU topology + discrete D3D12 + default audio device required.
