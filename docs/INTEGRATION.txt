@@ -1,8 +1,33 @@
-OPTICAL_AUDIO_INTEGRATION v0.1.0
+OPTICAL_AUDIO_INTEGRATION v0.2.0
 
 LOCAL TARGET
-Combine Audio_Engine and CCD-CACHE-RAM-PCIE-GPU into one optical-audio
-application without changing either engine's logic.
+Combine Audio_Engine and CCD-CACHE-RAM-PCIE-GPU and merge their interfaces
+into one optical-audio application without changing either engine's logic.
+
+UNIFIED CONTROLS
+The optical canvas stays visible. A sidebar selects Optical, Operators or
+Sound. The original optical controls keep their handlers and state. Audio
+controls publish a validated whole configuration under a short lock; the
+audio worker snapshots it at each 120-frame PCM block. All 33 settings use
+the original sound_controls descriptors, bounds, defaults and formatting.
+
+Three lanes each expose three operator slots. A slot remembers its own
+X/Y/gain preset for each of the ten original operators. Bypass and reordering
+affect the active chain; moving a slot carries all its saved presets. Empty
+lanes use identity. The default one-layer Walsh routes use the original
+native image-to-PCM implementation directly, under scoped symbol names.
+
+For customized routes, each gray8 image is split into eight binary planes.
+The unchanged chain_forward kernel runs on each plane. Weighted coefficients
+accumulate in int64, are signed-nearest rounded after division by 255, and
+use the original monitor convention: preserve peak <= 512; otherwise rescale
+the plane to peak 512 with signed nearest rounding. The unchanged sound_render
+consumes the result. Integer Haar and 5/3 kernels are not assumed grayscale
+linear. The full three-layer bound fits int64 during weighted accumulation.
+
+Mute zeros final PCM after normal synthesis, preserving history. Reset sound
+uses original defaults without modifying routes or optical state. Extra
+interface logic is additive; no vendor source is edited.
 
 UPSTREAM INPUTS
 Audio: cfefe233bc41c207857f121ff17e72239c54434d.
@@ -43,7 +68,8 @@ observer raster before GPU hue/palette/exposure/contrast transformations.
 
 THREADS AND CLOCKS
 Optical workers, producer, GPU worker, GUI and CSV writer are original.
-The audio worker owns one aa_renderer and serializes all calls.
+The audio worker owns one renderer wrapper containing the original native
+renderer state and serializes all calls.
 It renders 120 stereo frames at 48000 Hz per block. Two blocks per output
 header, four headers, give 20 ms of queued device PCM.
 

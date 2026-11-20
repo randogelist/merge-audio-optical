@@ -1,8 +1,25 @@
-# Optical Audio
+# Optical Audio — unified interface
 
-The six-view optical runner and Audio-Anchor in one Windows application. The selected optical raster drives the existing audio synthesizer. Both engines are included at fixed revisions; their source files are unchanged.
+The six-view optical runner and Audio-Anchor in one Windows application, with one canvas and one control panel. The selected optical raster drives the existing audio synthesizer. Both engines are included at fixed revisions; their source files are unchanged.
+
+## One window, three control pages
+
+The optical canvas stays visible when changing pages:
+
+| Page | Controls |
+| --- | --- |
+| **Optical** | Original six views, loop presets, position, color mapping, speed, Pause, Step, Restart and performance readouts |
+| **Operators** | Three lanes with three slots each, ten original operators, bypass, execution order, X/Y shifts and gain; each operator retains its saved preset |
+| **Sound** | All 33 original sound controls, grouped as Output, Input, Dynamics, Spatial, Local, Detail, Effects and Cuts, plus master volume, mute and reset |
+
+Audio changes are applied at audio-block boundaries. Muting silences the output while preserving the running synthesis history. Resetting sound restores the original sound defaults and preserves the optical state and operator routes. Live audio status and queue counters belong to this optical feed.
 
 ## Run
+
+The unified interface is currently prepared for external verification. Its new
+bundle is named `OpticalAudio_Unified_UI_Windows_x64.zip`; the older download
+below is the previously verified v0.1.0 baseline. The new CI bundle includes
+`docs/BUILD_EVIDENCE.txt` and actual Windows captures in `docs/ui-preview/`.
 
 Download **[OpticalAudio_Windows_x64.zip](dist/OpticalAudio_Windows_x64.zip)**, extract it, then open **`run.cmd`**. The package contains `OpticalAudio.exe` and the complete pinned source. No compiler or separate audio DLL is needed to run it. [SHA-256](dist/SHA256.txt) · [Verification record](docs/CI_VERIFICATION.txt)
 
@@ -28,9 +45,11 @@ This package retains the optical engine's existing Windows x64 hardware requirem
 2. The original presenter uploads and byte-verifies that raster on the GPU.
 3. The adapter maps its native BGRA bytes to an owned 8 × 8 grayscale plane. The conversion is exactly the same as giving Audio-Anchor the full-size grayscale plane and allowing its existing area reducer to reduce it.
 4. Only the first accepted presentation of that uploaded raster publishes the grayscale plane to audio. Failed uploads, presentation retries and palette-only redraws do not publish extra frames.
-5. A separate worker uses the unchanged `aa_renderer_render_gray8` API and sends its PCM to Windows WinMM.
+5. A separate worker applies the selected audio controls through the original synthesis code and sends its PCM to Windows WinMM. Default routes call the unchanged native renderer directly.
 
-The audio profile produces **120 stereo PCM16 frames per call at 48 kHz**: 400 image slots per audio second. The device clock drives playback. If an image is held or new images arrive more slowly, the last grayscale plane is reused and the existing sound naturally decays.
+The audio profile produces **120 stereo PCM16 frames per call at 48 kHz**: 400 image slots per audio second. The device clock drives playback. If an image is held or new images arrive more slowly, the last grayscale plane is reused and the existing sound naturally decays. The default routes and sound settings reproduce the earlier native Audio-Anchor output exactly; the merged interface exposes the original settings and operator choices.
+
+For nondefault routes, the grayscale adapter applies the original binary operator chains separately to each of the eight image bitplanes, combines them with 64-bit arithmetic, and uses the original monitor normalization before synthesis. This retains the original integer Haar/5/3 behavior instead of assuming those operators are linear on arbitrary grayscale values.
 
 Audio represents the **selected observer raster before the GPU color palette**. The six view selectors affect its input. Hue, saturation, exposure, contrast and palette-only edits do not. This integration uses Audio-Anchor's current stateful sonification profile; the original reversible binary-image benchmark is separately retained under `vendor/audio/src`.
 
@@ -51,7 +70,7 @@ The optical publication target remains 400 FPS. Integration adds conversion and 
 
 `upstream-lock.json` records the original Git blob hash of each vendored file. `scripts/verify_upstream.py` rejects missing, modified or unlisted files. Distribution archives, wheels and binary artwork are excluded. The integration adds files under `src/`; it does not patch either engine or write to either upstream repository.
 
-`src/optical_host.c` includes the original optical `main.c` with scoped redirects for the presenter boundary and entrypoint. All numerical kernels, worker placement, adaptive rules, UI code, GPU presenter code and Audio-Anchor synthesis sources remain original.
+`src/optical_host.c` includes the original optical `main.c` with scoped redirects for the presenter boundary, window wrapper and entrypoint. The added window wrapper supplies the audio pages and forwards optical interactions to their original handlers. All numerical kernels, worker placement, adaptive rules, vendored UI code, GPU presenter code and Audio-Anchor synthesis sources remain original.
 
 ## Build and validation
 
@@ -60,10 +79,12 @@ For a native Windows source build, put **Zig 0.14.1, CMake, Ninja and Python 3**
 External CI builds the full Windows executable and runs device-independent tests on Linux and Windows:
 
 - Full-resolution grayscale versus adapter-reduced input: exact PCM and history comparison through the unchanged audio library.
+- Default merged-renderer PCM/history versus the original native API; live settings, mute continuity, remembered layer presets and custom operator routes.
 - Presentation gating, retries, replacement, ownership, resets and pass-through behavior using a mock presenter.
 - The upstream audio differential reference and optical Berry, Halley and observer oracles.
 - Every vendored file checked against its pinned original hash.
 - The actual Windows executable launched with `--audio-off --help`, without opening hardware.
 - Every pinned original checked again inside the final downloadable ZIP.
+- Actual merged Windows controls exercised without engine devices; all three pages captured for layout review.
 
 Full optical startup, audible playback, combined FPS and physical audio/video latency require a native Windows run on the specified hardware. Hosted CI does not provide that hardware validation. See [the integration contract](docs/INTEGRATION.txt) and [project state](GPT.txt).

@@ -11,7 +11,7 @@ if(OA_ZIG_EXECUTABLE)
     set(CMAKE_C_COMPILER_ARG1 "cc -target x86_64-windows-gnu" CACHE STRING "" FORCE)
 endif()
 
-project(OpticalAudio VERSION 0.1.0 LANGUAGES C)
+project(OpticalAudio VERSION 0.2.0 LANGUAGES C)
 set(CMAKE_C_STANDARD 11)
 set(CMAKE_C_STANDARD_REQUIRED ON)
 set(CMAKE_C_EXTENSIONS OFF)
@@ -34,6 +34,26 @@ endif()
 set(BUILD_SHARED_LIBS OFF CACHE BOOL "Build the embedded audio library statically" FORCE)
 add_subdirectory(vendor/audio)
 
+# The interface adapter embeds the original native renderer under scoped
+# symbol names. Keep the original target available as the differential oracle.
+add_library(oa_audio STATIC
+    src/audio_controls.c
+    src/audio_renderer.c
+    vendor/audio/gui/v6/src/chain.c
+    vendor/audio/gui/v6/src/catalog.c
+    vendor/audio/gui/v6/src/hadamard.c
+    vendor/audio/gui/v6/src/sound.c
+    vendor/audio/gui/v6/src/sound_fx.c
+)
+target_include_directories(oa_audio PUBLIC
+    "${CMAKE_CURRENT_SOURCE_DIR}/src"
+    "${CMAKE_CURRENT_SOURCE_DIR}/vendor/audio/native"
+    "${CMAKE_CURRENT_SOURCE_DIR}/vendor/audio/gui/v6/src"
+)
+if(UNIX)
+    target_link_libraries(oa_audio PRIVATE m)
+endif()
+
 add_library(frame_map STATIC src/frame_map.c)
 target_include_directories(frame_map PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/src")
 
@@ -45,6 +65,7 @@ if(WIN32)
         src/optical_host.c
         src/bridge.c
         src/audio_output.c
+        src/merged_ui.c
         vendor/optical/src/window.c
         vendor/optical/src/fader.c
         vendor/optical/src/engine.c
@@ -63,8 +84,8 @@ if(WIN32)
     )
     # optical_host.c includes the original main.c, so do not compile it twice.
     target_include_directories(optical_audio PRIVATE src vendor/optical/src)
-    target_link_libraries(optical_audio PRIVATE frame_map AudioAnchor::audio_anchor
-        winmm d3d12 dxgi d3dcompiler_47 dxguid gdi32 user32)
+    target_link_libraries(optical_audio PRIVATE frame_map oa_audio
+        winmm d3d12 dxgi d3dcompiler_47 dxguid gdi32 user32 comctl32)
     target_link_options(optical_audio PRIVATE -municode)
     set_target_properties(optical_audio PROPERTIES OUTPUT_NAME OpticalAudio)
 endif()
@@ -75,8 +96,12 @@ if(BUILD_TESTING)
     target_link_libraries(frame_map_test PRIVATE frame_map AudioAnchor::audio_anchor)
 
     add_executable(presenter_bridge_test tests/presenter_bridge_test.c src/bridge.c)
-    target_include_directories(presenter_bridge_test PRIVATE src vendor/optical/src)
+    target_include_directories(presenter_bridge_test PRIVATE src vendor/optical/src
+        vendor/audio/native vendor/audio/gui/v6/src)
     target_link_libraries(presenter_bridge_test PRIVATE frame_map)
+
+    add_executable(audio_controls_test tests/audio_controls_test.c)
+    target_link_libraries(audio_controls_test PRIVATE oa_audio AudioAnchor::audio_anchor)
 
     add_executable(audio_reference_test vendor/audio/tests/reference.c
         vendor/audio/gui/v6/src/chain.c vendor/audio/gui/v6/src/catalog.c)
@@ -93,7 +118,7 @@ if(BUILD_TESTING)
         endif()
     endforeach()
 
-    foreach(target IN ITEMS frame_map_test presenter_bridge_test audio_reference_test
+    foreach(target IN ITEMS frame_map_test presenter_bridge_test audio_controls_test audio_reference_test
                             berry_oracle halley_oracle observer_oracle)
         # Preserve assertions if an upstream test adds them in a later pinned revision.
         if(MSVC)

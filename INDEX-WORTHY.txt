@@ -3,6 +3,13 @@ OPTICAL_AUDIO_INTEGRATION_v0_1_0
   Sources: src/optical_host.c, src/bridge.c, src/frame_map.c, src/audio_output.c
   User constraint: neither engine's logic is changed.
 
+UNIFIED_OPTICAL_AUDIO_INTERFACE_v0_2_0
+  Sources: src/merged_ui.c, src/audio_controls.c, src/audio_renderer.c
+  One optical canvas; Optical, Operators and Sound control pages.
+  33 original sound controls; 9 operator slots; 10 original operators.
+  Test: tests/audio_controls_test.c and external Windows --ui-check.
+  Status: implementation prepared; current-version external results pending.
+
 PINNED_UPSTREAM_IDENTITY
   Manifest: upstream-lock.json
   Check: scripts/verify_upstream.py

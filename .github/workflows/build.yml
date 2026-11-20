@@ -74,30 +74,118 @@ jobs:
       - name: Run device-independent tests
         run: |
           $PSNativeCommandUseErrorActionPreference = $true
-          ctest --test-dir build --output-on-failure --no-tests=error
+          $report = "$env:RUNNER_TEMP/OpticalAudio-Windows-CTest.xml"
+          ctest --test-dir build --output-on-failure --no-tests=error --output-junit $report
+          [xml]$tests = Get-Content -LiteralPath $report -Raw
+          if ([int]$tests.testsuite.tests -ne 8 -or [int]$tests.testsuite.failures -ne 0 -or
+              [int]$tests.testsuite.errors -ne 0 -or [int]$tests.testsuite.skipped -ne 0) {
+            throw 'Expected all eight Windows CTest gates to pass without skipped tests'
+          }
       - name: Smoke-test the actual Windows entrypoint without devices
         run: |
           $PSNativeCommandUseErrorActionPreference = $true
           $output = & ./build/OpticalAudio.exe --audio-off --help
           if ($LASTEXITCODE -ne 0) { throw 'OpticalAudio help entrypoint failed' }
-          $output | Write-Output
+          $output | Tee-Object -FilePath build/ENTRYPOINT_SMOKE.txt
           if (($output -join "`n") -notmatch 'OPTICAL_AUDIO_SUMMARY STATE=OFF(?:\s|$)') {
             throw 'OpticalAudio help did not confirm its disabled audio path'
           }
+      - name: Install the UI screenshot converter
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          python -m pip install Pillow==11.3.0
+      - name: Exercise the actual merged controls without engine devices
+        id: merged_ui
+        timeout-minutes: 3
+        run: |
+          $ErrorActionPreference = 'Stop'
+          New-Item -ItemType Directory -Path ui-preview -Force | Out-Null
+          $preview = (Resolve-Path ui-preview).Path
+          $output = & ./build/OpticalAudio.exe --ui-check $preview 2>&1
+          $status = $LASTEXITCODE
+          $output | Tee-Object -FilePath ui-preview/UI_CHECK.txt
+          if ($status -ne 0) { throw "Merged interface check failed: $status" }
+          if (($output -join "`n") -notmatch 'UI_CHECK=PASS(?:\s|$)') {
+            throw 'Merged interface check did not report PASS'
+          }
+      - name: Validate and convert actual UI screenshots
+        if: ${{ always() && steps.merged_ui.outcome != 'skipped' }}
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          $convert = @'
+          import hashlib
+          from pathlib import Path
+          from PIL import Image
+          captures = sorted(Path("ui-preview").glob("*.bmp"))
+          if len(captures) < 3:
+              raise SystemExit("UI_CAPTURE=FAIL expected optical, operators and sound screenshots")
+          fingerprints = set()
+          for path in captures:
+              with Image.open(path) as source:
+                  image = source.convert("RGB")
+                  if image.width < 500 or image.height < 400:
+                      raise SystemExit("UI_CAPTURE=FAIL invalid window extent: " + str(path))
+                  colors = image.resize((160, 120)).getcolors(160 * 120)
+                  if colors is not None and len(colors) < 16:
+                      raise SystemExit("UI_CAPTURE=FAIL blank or incomplete capture: " + str(path))
+                  fingerprints.add(hashlib.sha256(image.tobytes()).digest())
+                  target = path.with_suffix(".png")
+                  image.save(target)
+                  print("UI_CAPTURE=PASS FILE=" + str(target) + " SIZE=" + str(image.size))
+          if len(fingerprints) < 3:
+              raise SystemExit("UI_CAPTURE=FAIL the three interface pages are not distinct")
+          '@
+          $convert | python -
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Merged-interface-preview
+          path: ui-preview/
+          if-no-files-found: ignore
       - name: Package executable and complete pinned source
         run: |
           $PSNativeCommandUseErrorActionPreference = $true
-          $stage = "$env:RUNNER_TEMP/OpticalAudio_Windows_x64"
-          $sourceArchive = "$env:RUNNER_TEMP/source.zip"
+          $stage = "$env:RUNNER_TEMP/OpticalAudio_Unified_UI_Windows_x64"
+          $sourceArchive = "$env:RUNNER_TEMP/source-unified-ui.zip"
           git archive --format=zip "--output=$sourceArchive" HEAD
           Expand-Archive -LiteralPath $sourceArchive -DestinationPath $stage
+          # Distribution archives are outputs, not source dependencies. Do not
+          # nest a previously published bundle inside the new bundle.
+          if (Test-Path "$stage/dist") { Remove-Item -LiteralPath "$stage/dist" -Recurse -Force }
           python "$stage/scripts/verify_upstream.py" --restore-line-endings
           Copy-Item build/OpticalAudio.exe "$stage/OpticalAudio.exe"
+          $previewStage = Join-Path $stage 'docs/ui-preview'
+          New-Item -ItemType Directory -Path $previewStage -Force | Out-Null
+          foreach ($capture in @('optical.png', 'operators.png', 'sound.png', 'UI_CHECK.txt')) {
+            Copy-Item -LiteralPath (Join-Path 'ui-preview' $capture) -Destination (Join-Path $previewStage $capture)
+          }
+          Copy-Item -LiteralPath "$env:RUNNER_TEMP/OpticalAudio-Windows-CTest.xml" -Destination "$stage/docs/BUILD_CTEST.xml"
+          $uiPass = @(Get-Content -LiteralPath ui-preview/UI_CHECK.txt | Where-Object { $_ -match '^UI_CHECK=PASS(?:\s|$)' })
+          $helpPass = @(Get-Content -LiteralPath build/ENTRYPOINT_SMOKE.txt | Where-Object { $_ -match '^OPTICAL_AUDIO_SUMMARY STATE=OFF(?:\s|$)' })
+          if ($uiPass.Count -ne 1 -or $helpPass.Count -ne 1) {
+            throw 'Missing unique passing entrypoint or merged-interface evidence'
+          }
+          $runUrl = "$env:GITHUB_SERVER_URL/$env:GITHUB_REPOSITORY/actions/runs/$env:GITHUB_RUN_ID"
+          @(
+            'OPTICAL AUDIO UNIFIED UI - EXTERNAL BUILD EVIDENCE'
+            "COMMIT=$env:GITHUB_SHA"
+            "RUN_URL=$runUrl"
+            'PLATFORM=windows-2022; COMPILER=Zig 0.14.1 x86_64-windows-gnu'
+            'WINDOWS_CTEST=PASS TESTS=8 FAILURES=0 SKIPPED=0'
+            'ENTRYPOINT_SMOKE=PASS'
+            ($helpPass -join "`n")
+            ($uiPass -join "`n")
+            'UI_SCREENSHOTS=PASS; three distinct PNGs in docs/ui-preview; automated size/color-content checks passed'
+            'UPSTREAM_SOURCE=120 files checked against upstream-lock.json; packaged bytes are a required archive gate'
+            'LIMITS=Full optical startup on the required CPU/GPU topology and audible playback on a Windows audio device are unverified by hosted CI.'
+          ) | Set-Content -LiteralPath "$stage/docs/BUILD_EVIDENCE.txt" -Encoding utf8
           New-Item -ItemType Directory -Path dist -Force | Out-Null
-          Compress-Archive -Path "$stage/*" -DestinationPath dist/OpticalAudio_Windows_x64.zip
+          Compress-Archive -Path "$stage/*" -DestinationPath dist/OpticalAudio_Unified_UI_Windows_x64.zip -Force
           $archiveCheck = @'
           import hashlib, json, sys, zipfile
           with zipfile.ZipFile(sys.argv[1]) as package:
+              if any(name.replace("\\", "/").startswith("dist/") for name in package.namelist()):
+                  raise SystemExit("PACKAGE_LAYOUT=FAIL nested distribution files")
               manifest = json.loads(package.read("upstream-lock.json"))
               for entry in manifest["files"]:
                   data = package.read(entry["path"])
@@ -106,18 +194,18 @@ jobs:
                       raise SystemExit("PACKAGED_UPSTREAM_INTEGRITY=FAIL " + entry["path"])
           print("PACKAGED_UPSTREAM_INTEGRITY=PASS FILES=" + str(len(manifest["files"])))
           '@
-          $archiveCheck | python - dist/OpticalAudio_Windows_x64.zip
-          Get-FileHash dist/OpticalAudio_Windows_x64.zip -Algorithm SHA256 |
-            Format-List | Out-File dist/SHA256.txt -Encoding utf8
-          'Hosted CI checks compilation, packaged source integrity, mapping, presentation gating, mathematical oracles and the device-free help entrypoint. Full optical startup requires the original CPU topology and a D3D12 device; audible playback requires a Windows audio device.' |
-            Out-File dist/VALIDATION.txt -Encoding utf8
+          $archiveCheck | python - dist/OpticalAudio_Unified_UI_Windows_x64.zip
+          Get-FileHash dist/OpticalAudio_Unified_UI_Windows_x64.zip -Algorithm SHA256 |
+            Format-List | Out-File dist/OpticalAudio_Unified_UI_SHA256.txt -Encoding utf8
+          'Hosted CI checks compilation, packaged source integrity, default PCM preservation, live audio controls and routes, presentation gating, mathematical oracles, the device-free entrypoint and actual merged-interface interaction/layout/screenshots. Full optical startup requires the original CPU topology and a D3D12 device; audible playback requires a Windows audio device.' |
+            Out-File dist/OpticalAudio_Unified_UI_VALIDATION.txt -Encoding utf8
       - uses: actions/upload-artifact@v4
         with:
-          name: OpticalAudio-Windows-x64
+          name: OpticalAudio-Unified-UI-Windows-x64
           path: |
-            dist/OpticalAudio_Windows_x64.zip
-            dist/SHA256.txt
-            dist/VALIDATION.txt
+            dist/OpticalAudio_Unified_UI_Windows_x64.zip
+            dist/OpticalAudio_Unified_UI_SHA256.txt
+            dist/OpticalAudio_Unified_UI_VALIDATION.txt
           if-no-files-found: error
       - uses: actions/upload-artifact@v4
         if: always()

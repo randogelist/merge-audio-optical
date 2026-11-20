@@ -6,6 +6,10 @@
 #define presenter_upload oa_presenter_upload
 #define presenter_draw oa_presenter_draw
 #define presenter_close oa_presenter_close
+#define knob_open oa_knob_open
+#define knob_begin_run oa_knob_begin_run
+#define knob_pump oa_knob_pump
+#define knob_close oa_knob_close
 #include "../vendor/optical/src/main.c"
 #undef ccd6_entry
 #undef presenter_open
@@ -13,12 +17,26 @@
 #undef presenter_upload
 #undef presenter_draw
 #undef presenter_close
+#undef knob_open
+#undef knob_begin_run
+#undef knob_pump
+#undef knob_close
 
 #include "bridge.h"
 #include "audio_output.h"
+#include "merged_ui.h"
 
 int ccd6_entry(int argc, char **argv)
 {
+    if (argc == 3 && !strcmp(argv[1], "--ui-check")) {
+        /* Exercises the real interface in external Windows CI. No optical
+           engine or presenter is created, and no frame starts playback. */
+        oa_bridge_begin(0);
+        oa_output_begin(1);
+        int result = oa_ui_check(argv[2]);
+        int audio_ok = oa_output_end();
+        return result ? result : audio_ok ? 0 : 1;
+    }
     char **forwarded = calloc((size_t)argc + 1u, sizeof *forwarded);
     if (!forwarded) return 1;
     int count = 0, enabled = 1, help = 0;
@@ -31,6 +49,7 @@ int ccd6_entry(int argc, char **argv)
     }
     if (help) {
         puts("OpticalAudio.exe: original six-view optical runner plus Audio-Anchor.\n"
+             "One window: Optical, Operators and Sound control pages.\n"
              "Additional option: --audio-off (original optical execution without sound).\n"
              "Audio follows accepted observer rasters before GPU palette controls.\n"
              "The original CPU topology and discrete Direct3D12 requirements apply.");

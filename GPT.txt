@@ -1,15 +1,16 @@
 REPOSITORY = randogelist/merge-audio-optical
 BRANCH = main
 PROJECT_GOAL = UNRESOLVED
-LOCAL_TARGET = Combine Audio_Engine and CCD-CACHE-RAM-PCIE-GPU into an optical-audio application without changing either engine's logic.
+LOCAL_TARGET = Merge the optical and audio interfaces in the combined application, preserving both engines' underlying logic.
 SCOPE = Computational integration requested on 2026-11-20.
-STATE = Integrated Windows executable and verified runnable ZIP published. External compilation, 7/7 checks on each platform, executable startup and final archive preservation passed.
+STATE = Unified interface v0.2.0 prepared; external compilation, tests and actual Windows UI/layout checks pending. Previously published v0.1.0 remains the prior verified baseline.
 
 PINNED_AUDIO = cfefe233bc41c207857f121ff17e72239c54434d
 PINNED_OPTICAL = 59edfd424297730f912c64d6e4f8a63e40c9b35f
 ENGINE_SOURCE_POLICY = Preserve vendored sources byte-for-byte; change only the additive adapter unless the user changes scope.
 
 Implemented: verified observer raster -> grayscale area map -> accepted-presentation gate -> bounded audio queue -> original Audio-Anchor API -> Windows stereo PCM playback. Existing optical views, UI, state evolution, adaptive controller, GPU readback verification and CPU placement are preserved.
+New interface: one window with Optical, Operators and Sound pages; 33 original DSP controls and 9 original-kernel operator slots; validated settings applied at block boundaries; mute preserves synthesis history. Default routes reproduce the original native API; custom grayscale routes use original binary bitplane kernels and monitor normalization.
 Current sound profile is stateful sonification. The separate reversible binary codec is not the live output path.
 
 VALIDATED_SOURCE_COMMIT = a13b87c6bad321a9c64dde0cb09fdaa251e7e3ac
@@ -20,7 +21,7 @@ PACKAGE_SHA256 = 381df4a96756abe28d054698e5f7a1fb18a394af5f23e821d665f9c9fc223c7
 PACKAGE_ORIGIN = Unchanged Windows CI artifact for the validated source commit. The subsequent publication commit changes only documentation and distribution files; no implementation or tests change.
 PACKAGING_CORRECTION = The workflow restores exact locked bytes after git archive line-ending conversion and checks all originals inside the ZIP before upload.
 VALIDATION = No local compiler, engine, runtime test, Lean, Lake or kernel execution. Full native Windows hardware/audio run remains unverified.
-OPEN = Native target-machine full startup and audible playback; combined FPS and physical audio/video latency.
-NEXT_SCOPED_ENDPOINT = Run the packaged application on the original admitted Windows hardware and collect its existing optical/audio counters.
+OPEN = v0.2.0 external build, differential controls tests and Windows UI checks; native target-machine full startup and audible playback; combined FPS and physical audio/video latency.
+NEXT_SCOPED_ENDPOINT = Complete external interface verification and publish the updated one-ZIP runner, then collect native hardware measurements.
 
 COMMAND_STATE = No parse collection active. No prior project goal is replaced by this local implementation target.
